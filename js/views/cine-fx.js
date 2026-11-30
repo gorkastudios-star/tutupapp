@@ -66,7 +66,7 @@ function midiChip(alCambiar) {
   pinta(); return b;
 }
 
-export function crearModulo({ alCambiar, alPerfil, salir, escena } = {}) {
+export function crearModulo({ alCambiar, alPerfil, salir, escena, cuenta } = {}) {
   const m = mezcla();
   const leds = CANALES.map(c => h('i', { class: 'cn-led', style: { opacity: 0.25 + m[c.k] * 0.75 } }));
   const faders = CANALES.map((c, i) => {
@@ -93,7 +93,10 @@ export function crearModulo({ alCambiar, alPerfil, salir, escena } = {}) {
     h('span', {}, h('b', {}, e.apodo || 'Sin nombre'), h('small', {}, e.banda || '')),
     alPerfil ? h('button', { class: 'cn-mod-chip', type: 'button', onclick: () => { mod.classList.remove('abierto'); alPerfil('nombre'); } }, 'Nombre') : null,
     alPerfil ? h('button', { class: 'cn-mod-chip', type: 'button', onclick: () => { mod.classList.remove('abierto'); alPerfil('look'); } }, 'Look') : null,
-    alPerfil && salir ? salirBtn : null);
+  );
+  // Tu cuenta: con qué usuario has entrado y cerrar sesión (lo primero del panel, para encontrarlo)
+  const cuentaFila = salir ? h('div', { class: 'cn-mod-fila' },
+    h('span', {}, cuenta ? ['Has entrado como ', h('b', {}, cuenta)] : h('b', {}, 'Sin cuenta')), alPerfil ? salirBtn : null) : null;
   // Copia del progreso: guardar un archivo con tu partida y volver a cargarlo (cargar pide dos toques: cambia tu partida por la copia)
   const aviso = h('small', {}, 'Tu partida vive en este navegador. Guarda una copia de vez en cuando.');
   const guardarCopia = () => { try {
@@ -116,6 +119,7 @@ export function crearModulo({ alCambiar, alPerfil, salir, escena } = {}) {
   const copia = h('div', { class: 'cn-mod-fila' }, h('span', {}, aviso), h('button', { class: 'cn-mod-chip', type: 'button', onclick: guardarCopia }, 'Guardar copia'), cargarBtn, archivo);
   const seccion = (titulo, ...hijos) => h('div', { class: 'cn-mod-sec' }, h('small', {}, titulo), ...hijos);
   const panel = h('div', { class: 'cn-mod-panel' },
+    cuentaFila ? seccion('Tu cuenta', cuentaFila) : null,
     seccion('Mezcla', h('div', { class: 'cn-mod-faders' }, ...faders)),
     seccion('Juego', h('div', { class: 'cn-mod-fila' }, ...difBtns),
       // El retraso del aparato (pantalla, teclado o batería MIDI) se ajusta también desde aquí, no solo en los bolos

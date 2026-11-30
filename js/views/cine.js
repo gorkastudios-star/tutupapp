@@ -106,11 +106,15 @@ export async function render(root, { id }, app) {
   const fx = h('div', { class: 'cn-fx' });
   const plano = h('div', { class: 'cn-plano' }, h('div', { class: 'cn-camara' }, mundo), kit);
   const jamHud = h('div', { class: 'cn-jam' });
-  const modulo = crearModulo({ escena: E.menu ? 'general' : id, salir: app.session?.comoProfe ? 'Panel de profe' : app.session?.invitado ? 'Entrar con mi cuenta' : 'Salir', alPerfil: que => { if (modo !== 'libre') return;
+  const modulo = crearModulo({ escena: E.menu ? 'general' : id, salir: app.session?.comoProfe ? 'Panel de profe' : app.session?.invitado ? 'Entrar con mi cuenta' : 'Cerrar sesión',
+    cuenta: app.session?.invitado ? null : app.session?.alias, alPerfil: que => {
+    // Cerrar sesión vale en cualquier momento (también a mitad de escena); lo demás, solo en el garaje
+    // (sin «acabar»: a mitad de escena no debe contar como hecha)
+    if (que === 'salir') { if (terminado) return; terminado = true; limpiar(); api.logout().then(r => app.go(r ? '/profe' : '/login')); return; }
+    if (modo !== 'libre') return;
     // Salir de la sesión (o volver al panel de profe): antes solo estaba en «Yo», y el garaje no lleva ahí
     // Ajustar el retraso del aparato: mientras se mide, la batería y las teclas de la escena no hacen nada
     if (que === 'retraso') { ajustando = true; ajustarTiempo({ entrada: midiIn ? 'midi' : 'tap', alAcabar: () => { ajustando = false; } }); return; }
-    if (que === 'salir') { api.logout().then(r => acabar(r ? '/profe' : '/login')); return; }
     menu?.classList.remove('ver'); volverLibre = true; if (que === 'look') pedirLook(); else pedirNombre(); }, alCambiar: (k, v) => {
     if (k === 'banda') banda?.vol(volBanda * v);
     if (k === 'ambiente') { if (v > 0 && !lluvia && modo !== 'titulo') ambiente(); lluvia?.vol(v); }

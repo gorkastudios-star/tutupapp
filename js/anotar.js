@@ -1,7 +1,7 @@
 // ANOTAR: un botón flotante en las pantallas de la app para que el alumno deje una nota sobre lo que ve
 // (algo que no se entiende, un fallo, una idea). La nota se guarda con la pantalla donde estaba y le llega a su profe
-// en el panel, igual que las opiniones de las escenas. En las escenas de la historia sale pequeño arriba a la
-// derecha (es donde más tiempo pasan); en los bolos y ejercicios no sale, para no tapar el marcador.
+// en el panel, igual que las opiniones de las escenas. En las escenas de la historia sale pequeño abajo a la
+// derecha (encima del «sigue»; arriba tapaba «Saltar») (es donde más tiempo pasan); en los bolos y ejercicios no sale, para no tapar el marcador.
 import { h, toast } from './ui.js';
 import { opinar } from './game/estado.js';
 import { TITULOS } from './content/cine.js';
