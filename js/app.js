@@ -9,6 +9,9 @@ import { iniciarJuice, entrar } from './juice.js';
 
 const routes = [
   { re: /^\/login$/, view: () => import('./views/login.js'), public: true },
+  { re: /^\/entrar$/, view: () => import('./views/login.js'), public: true, params: { modo: 'entrar' } },
+  { re: /^\/crear-cuenta$/, view: () => import('./views/login.js'), public: true, params: { modo: 'crear' } },
+  { re: /^\/nueva-clave$/, view: () => import('./views/login.js'), public: true, libre: true, params: { nuevaClave: true } }, // vuelta del email de la contraseña
   { re: /^\/$/, view: () => import('./views/escenario.js') },
   { re: /^\/escenario$/, view: () => import('./views/escenario.js'), rol: 'alumno', params: { viejo: true } }, // la pantalla de inicio antigua
   { re: /^\/gira$/, view: () => import('./views/gira.js'), rol: 'alumno' },
@@ -108,7 +111,7 @@ async function render() {
   let r = routes.find(x => x.re.test(path));
   if (!r) { app.go('/'); return; }
   if (!r.public && !s) { app.go('/login'); return; }
-  if (r.public && s) { app.go(s.rol === 'profe' ? '/profe' : '/'); return; }
+  if (r.public && s && !r.libre) { app.go(s.rol === 'profe' ? '/profe' : '/'); return; }
   if (r.rol && s.rol !== r.rol) { app.go(s.rol === 'profe' ? '/profe' : '/'); return; }
   if (path === '/' && s.rol === 'profe') { app.go('/profe'); return; }
   if (s?.rol === 'alumno') await sincronizar();

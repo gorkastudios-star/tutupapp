@@ -336,3 +336,31 @@ a.lb-panel:hover { transform: translateY(-3px) rotate(-.4deg); }
 .portada-puntos b { font-size: 15px; } .portada-puntos span { font-size: 13px; color: #c4bfe6; }
 .portada-cuenta { margin: 18px 0 4px; text-align: center; font-size: 20px; }
 @media (min-width: 760px) { .portada-hero { min-height: 460px; } .portada-ane { right: 4%; bottom: 0; height: 96%; } .portada-txt { max-width: 60%; padding: 28px; } .portada-txt h1 { font-size: 46px; } }
+
+/* Portada: tu cuenta (crear / entrar) */
+.cuenta { position: relative; max-width: 460px; margin: 22px auto 30px; padding: 18px 18px 16px; background: #151036; color: #f5f3ff;
+  border: 3px solid #07051a; border-radius: 22px; box-shadow: 6px 6px 0 #07051a; display: flex; flex-direction: column; gap: 14px; }
+.cuenta-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: #07051a; border-radius: 14px; }
+.cuenta-tabs button { appearance: none; border: 0; border-radius: 10px; padding: 11px 6px; background: transparent; color: #a5a1c9; font: 800 15px var(--f-ui, inherit); cursor: pointer; }
+.cuenta-tabs button.on { background: #facc15; color: #07051a; box-shadow: 0 3px 0 #a16207; }
+.cuenta-tabs button:focus-visible, .cuenta-link:focus-visible, .cuenta-volver:focus-visible, .cuenta-ver:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+.cuenta-tit { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0; text-transform: none; color: #fff; }
+.cuenta-intro { margin: 0 0 12px; font-size: 14px; color: #c4bfe6; }
+.cuenta-form { display: flex; flex-direction: column; gap: 12px; }
+.cuenta-form .label { color: #c4bfe6; }
+.cuenta-ayuda { font-size: 12px; color: #8f8ab8; }
+.cuenta-clave { position: relative; }
+.cuenta-clave .input { padding-right: 84px; }
+.cuenta-ver { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: rgba(255,255,255,.08); color: #e9e5ff; font: 700 12px var(--f-ui, inherit); padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.cuenta-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #e9e5ff; cursor: pointer; }
+.cuenta-check input { width: 20px; height: 20px; margin: 1px 0 0; flex-shrink: 0; accent-color: #facc15; }
+.cuenta-codigo summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #c4bfe6; padding: 2px 0; }
+.cuenta-codigo[open] summary { margin-bottom: 10px; }
+.cuenta-msg { margin: 0; font-size: 14px; font-weight: 700; color: #fca5a5; }
+.cuenta-msg:empty { display: none; }
+.cuenta-msg.ok { color: #86efac; }
+.cuenta-link, .cuenta-volver { appearance: none; border: 0; background: none; color: #22d3ee; font: 700 14px var(--f-ui, inherit); padding: 6px 0; cursor: pointer; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.cuenta-volver { align-self: flex-start; text-decoration: none; color: #c4bfe6; }
+.cuenta-otras { border-top: 2px dashed rgba(255,255,255,.12); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.cuenta-otras > span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: #8f8ab8; text-align: center; }
+.cuenta-otras > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }

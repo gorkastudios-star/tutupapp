@@ -1,8 +1,11 @@
 // Almacén en Supabase (v1). Misma interfaz que local-store.js.
 // Profes: Supabase Auth (email + contraseña). Alumnos: RPC con código de grupo + alias + PIN → token.
+// Alumnos con cuenta propia: Supabase Auth (email + contraseña) y luego `cuenta_alumno()` les da un token igual que el del PIN.
 // Requiere haber ejecutado supabase/schema.sql y rellenado js/data/config.js.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
+// Enlaces de los emails de Supabase (activar la cuenta, cambiar la contraseña): llegan con #access_token=… y el cliente los lee solo.
+const VUELTA = /[#&](access_token|error_description)=/.test(location.hash) ? location.hash : '';
 const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true } });
 
@@ -29,6 +32,25 @@ const rank = r => ({ alumnoId: r.alumno_id, alias: r.alias, color: r.color, punt
 const leccion = r => ({ id: r.id, profeId: r.profe_id, titulo: r.titulo, para: r.para, video: r.video, texto: r.texto, preguntas: r.preguntas || [], creado: r.creado });
 const alumno = r => ({ id: r.id, alias: r.alias, profeId: r.profe_id, creado: r.creado, color: r.color, demo: r.demo });
 
+const MSG_AUTH = m => /already registered|already exists/i.test(m) ? 'Ya hay una cuenta con ese email. Entra con ella.'
+  : /not confirmed/i.test(m) ? 'Aún no has activado la cuenta: abre el email que te mandamos.'
+  : /invalid login|invalid credentials/i.test(m) ? 'Email o contraseña incorrectos.'
+  : /password.*(at least|short)/i.test(m) ? 'La contraseña necesita 6 caracteres o más.'
+  : /not.?authorized/i.test(m) ? 'Ahora mismo no podemos mandar emails a esa dirección. Avisa a tu profe.'
+  : /rate limit|too many/i.test(m) ? 'Demasiados intentos. Espera unos minutos.'
+  : /valid email|invalid email/i.test(m) ? 'Ese email no parece bien escrito.' : m;
+const urlApp = () => location.origin + location.pathname;
+
+// Ya dentro de Supabase Auth: ¿profe o alumno con cuenta? El alumno recibe su ficha y un token (se crea la primera vez).
+async function trasEntrar(extra = {}) {
+  const p = await q(sb.from('profes').select('id').maybeSingle());
+  if (p) { setSession(await perfilProfe()); return session; }
+  const r = await rpc('cuenta_alumno', { p_alias: extra.alias || null, p_codigo: extra.codigo || null });
+  const { data: { user } } = await sb.auth.getUser();
+  setSession({ rol: 'alumno', cuenta: true, email: user?.email, token: r.token, desde: Date.now(), alumnoId: r.alumno_id, alias: r.alias, profeId: r.profe_id, codigo: r.codigo, color: r.color });
+  return session;
+}
+
 async function perfilProfe() {
   const p = await q(sb.from('profes').select('*').maybeSingle());
   const { data: { user } } = await sb.auth.getUser();
@@ -38,10 +60,18 @@ async function perfilProfe() {
 export const supabaseStore = {
   nombre: 'supabase',
   async init() {
-    if (session?.rol === 'profe') {
-      const { data } = await sb.auth.getSession();
-      if (!data.session) setSession(null);
+    const { data } = await sb.auth.getSession();
+    const auth = data.session;
+    if (VUELTA) {
+      // Vuelve de un email: activar la cuenta → entra; cambiar la contraseña → pantalla para ponerla
+      if (/type=recovery/.test(VUELTA) && auth) { this.recuperando = true; history.replaceState(null, '', urlApp() + '#/nueva-clave'); return; }
+      if (/error_description=/.test(VUELTA)) this.avisoVuelta = 'El enlace ha caducado o ya se usó. Entra o pide otro.';
+      history.replaceState(null, '', urlApp() + '#/');
     }
+    if (session?.rol === 'profe' && !auth) setSession(null);
+    if ((!session || session.invitado) && auth) { try { await trasEntrar(); } catch (e) { console.warn('Cuenta sin entrar', e); } }
+    // El token del alumno con cuenta dura 90 días; mientras su cuenta siga abierta se renueva solo cada mes
+    if (session?.cuenta && auth && Date.now() - (session.desde || 0) > 30 * 864e5) { try { await trasEntrar(); } catch { /* sigue el de antes */ } }
   },
   sesionActual() { return session; },
   async logout() {
@@ -49,6 +79,7 @@ export const supabaseStore = {
     if (session?.rol === 'alumno') {
       try { await rpc('alumno_logout', { p_token: session.token }); } catch { /* token ya caducado */ }
       if (session.comoProfe) { setSession(session.comoProfe); return session; }
+      if (session.cuenta) await sb.auth.signOut();
     } else await sb.auth.signOut();
     setSession(null); return null;
   },
@@ -70,8 +101,42 @@ export const supabaseStore = {
     const { error } = await sb.auth.signInWithPassword({ email: usuario.trim(), password });
     if (error) throw err('Email o contraseña incorrectos.');
     const p = await q(sb.from('profes').select('id').maybeSingle());
-    if (!p) await rpc('crear_perfil_profe', { p_nombre: usuario.split('@')[0] });
+    if (!p) {
+      try { await rpc('crear_perfil_profe', { p_nombre: usuario.split('@')[0] }); }
+      catch (e) { await sb.auth.signOut(); throw /alumno/i.test(e.message) ? err('Esta cuenta es de alumno: entra arriba, con «Entrar».') : e; }
+    }
     setSession(await perfilProfe()); return session;
+  },
+
+  // ---------- Alumnos con cuenta propia ----------
+  async registrarAlumno({ alias, email, password, codigo = '' }) {
+    alias = String(alias || '').trim(); email = String(email || '').trim().toLowerCase(); codigo = String(codigo || '').trim().toUpperCase();
+    if (!/^[\p{L}\p{N} ._-]{2,20}$/u.test(alias)) throw err('Tu nombre de batería: de 2 a 20 letras o números.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw err('Ese email no parece bien escrito.');
+    if (!password || password.length < 6) throw err('La contraseña necesita 6 caracteres o más.');
+    if (!await rpc('alias_libre', { p_alias: alias, p_codigo: codigo || null })) throw err('Ese nombre ya lo usa alguien del grupo. Prueba con otro.');
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { alias, codigo }, emailRedirectTo: urlApp() } });
+    if (error) throw err(MSG_AUTH(error.message));
+    if (!data.session) { const e = err('Te hemos mandado un email. Ábrelo para activar tu cuenta y vuelves aquí ya dentro.'); e.confirmar = true; throw e; }
+    return trasEntrar({ alias, codigo });
+  },
+  async loginCuenta(email, password) {
+    const { error } = await sb.auth.signInWithPassword({ email: String(email || '').trim(), password });
+    if (error) throw err(MSG_AUTH(error.message));
+    try { return await trasEntrar(); } catch (e) { await sb.auth.signOut(); throw e; }
+  },
+  async recuperarClave(email) {
+    email = String(email || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw err('Escribe el email de tu cuenta.');
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlApp() });
+    if (error) throw err(MSG_AUTH(error.message));
+  },
+  async nuevaClave(password) {
+    if (!password || password.length < 6) throw err('La contraseña necesita 6 caracteres o más.');
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw err(MSG_AUTH(error.message));
+    this.recuperando = false;
+    return trasEntrar();
   },
 
   async loginAlumno(codigo, alias, pin) {

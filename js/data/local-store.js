@@ -56,7 +56,7 @@ function alumnoDelProfe(alumnoId) {
   if (!a) throw err('Alumno no encontrado.');
   return a;
 }
-const publicAlumno = a => ({ id: a.id, alias: a.alias, profeId: a.profeId, creado: a.creado, color: a.color, demo: !!a.demo });
+const publicAlumno = a => ({ id: a.id, alias: a.alias, profeId: a.profeId, creado: a.creado, color: a.color, demo: !!a.demo, cuenta: !!a.email });
 const COLORES = ['#22c55e', '#f97316', '#38bdf8', '#ef4444', '#a78bfa', '#facc15', '#f472b6', '#2dd4bf'];
 
 export const localStore = {
@@ -112,6 +112,57 @@ export const localStore = {
     setSession({ rol: 'alumno', alumnoId: a.id, alias: a.alias, profeId: p.id, codigo: p.codigo, color: a.color });
     return session;
   },
+
+  // ---------- Alumnos con cuenta propia (email + contraseña) ----------
+  // Se apuntan solos desde la portada. Sin código de grupo van al grupo del primer profe (en local, si no hay ninguno,
+  // a un grupo «Tutupa» que se crea solo). Después juegan igual que los alumnos con PIN y su profe los ve en el panel.
+  async registrarAlumno({ alias, email, password, codigo = '' }) {
+    alias = String(alias || '').trim(); email = norm(email);
+    if (!/^[\p{L}\p{N} ._-]{2,20}$/u.test(alias)) throw err('Tu nombre de batería: de 2 a 20 letras o números.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw err('Ese email no parece bien escrito.');
+    if (!password || password.length < 6) throw err('La contraseña necesita 6 caracteres o más.');
+    if (db.alumnos.some(a => a.email === email)) throw err('Ya hay una cuenta con ese email. Entra con ella.');
+    let p;
+    if (String(codigo).trim()) {
+      p = db.profes.find(x => x.codigo === String(codigo).trim().toUpperCase());
+      if (!p) throw err('No existe ese código de grupo.');
+    } else {
+      p = db.profes.filter(x => !x.prueba).sort((a, b) => a.creado.localeCompare(b.creado))[0] || db.profes.find(x => x.usuario === 'tutupa-online');
+      if (!p) {
+        const salt = uid();
+        p = { id: uid(), usuario: 'tutupa-online', nombre: 'Tutupa', salt, passHash: await hash(salt + uid()), codigo: codigoGrupo(), creado: now(), prueba: true };
+        db.profes.push(p);
+      }
+    }
+    if (db.alumnos.some(a => a.profeId === p.id && norm(a.alias) === norm(alias))) throw err('Ese nombre ya lo usa alguien del grupo. Prueba con otro.');
+    const n = db.alumnos.filter(a => a.profeId === p.id).length;
+    const a = { id: uid(), profeId: p.id, alias, email, salt: uid(), creado: now(), color: COLORES[n % COLORES.length] };
+    a.passHash = await hash(a.salt + password);
+    db.alumnos.push(a); save();
+    setSession({ rol: 'alumno', cuenta: true, email, alumnoId: a.id, alias: a.alias, profeId: p.id, codigo: p.codigo, color: a.color });
+    return session;
+  },
+
+  // Entrar con email (alumno con cuenta) o con usuario/email de profe y contraseña
+  async loginCuenta(email, password) {
+    const id = norm(email);
+    const a = db.alumnos.find(x => x.email && x.email === id);
+    if (a) {
+      if (a.bloqueadoHasta && Date.now() < a.bloqueadoHasta) throw err('Demasiados intentos. Espera unos minutos.');
+      if (a.passHash !== await hash(a.salt + password)) {
+        a.fallos = (a.fallos || 0) + 1;
+        if (a.fallos >= 5) { a.bloqueadoHasta = Date.now() + 5 * 60e3; a.fallos = 0; }
+        save(); throw err('Email o contraseña incorrectos.');
+      }
+      a.fallos = 0; save();
+      const p = db.profes.find(x => x.id === a.profeId);
+      setSession({ rol: 'alumno', cuenta: true, email: a.email, alumnoId: a.id, alias: a.alias, profeId: a.profeId, codigo: p?.codigo || '', color: a.color });
+      return session;
+    }
+    if (db.profes.some(x => x.usuario === id && !x.prueba)) return this.loginProfe(id, password);
+    throw err('Email o contraseña incorrectos.');
+  },
+  async recuperarClave() { throw err('En esta versión de prueba no se mandan emails. Pide ayuda a tu profe.'); },
 
   // «Probar ya»: entra a jugar sin cuentas. Crea en este navegador un grupo de prueba y un alumno «Invitado».
   // Solo existe en la versión local (con Supabase, cada academia tiene sus cuentas de verdad).
