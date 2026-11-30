@@ -20,7 +20,9 @@ export function cargarVoz(p, t) {
   const url = archivoVoz(p, t);
   if (!grabada(p, t)) return SIN_VOZ;
   if (!buffers.has(url)) {
-    buffers.set(url, fetch(url).then(r => (r.ok ? r.arrayBuffer() : null))
+    // Si el servidor va apurado (un 503 al pedir muchas voces a la vez), se intenta otra vez un poco después
+    const pedir = (quedan = 2) => fetch(url).then(r => r.ok ? r.arrayBuffer() : r.status >= 500 && quedan ? new Promise(res => setTimeout(res, 1200)).then(() => pedir(quedan - 1)) : null);
+    buffers.set(url, pedir()
       .then(ab => ab && new Promise(res => getCtx().decodeAudioData(ab, res, () => res(null))))
       .catch(() => null));
   }

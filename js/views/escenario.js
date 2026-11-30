@@ -15,7 +15,7 @@ import { sonarAhora } from '../audio/voces.js';
 
 export async function render(root, _p, app) {
   let e = estado();
-  if (!e.prologo) { app.go('/cine/ep1-bar'); return; } // la historia empieza en el bar, conociendo a Ane
+  if (!e.prologo) { app.go('/cine/marco'); return; } // la historia empieza por el prólogo (París, la víspera), que lleva al bar del episodio 1. Antes saltaba directa al bar y el garaje ofrecía el prólogo después
   // La pantalla de inicio es el local con la banda (escena «sofa»); esta vista antigua queda en #/escenario
   if (!_p?.viejo) return (await import('./cine.js')).render(root, { id: 'sofa' }, app);
   if (e.mision) { cancelarMision(); e = estado(); }
