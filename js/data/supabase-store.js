@@ -15,9 +15,18 @@ try { session = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { session
 const setSession = s => { session = s; s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); };
 
 function err(msg) { const e = new Error(msg); e.userMessage = msg; return e; }
+// El esquema se pegó en Supabase con los acentos estropeados (UTF-8 leído como Mac Roman: «aún» llega como «a√∫n»).
+// Aquí se deshace: cada carácter vuelve a su byte de Mac Roman y el resultado se lee como UTF-8.
+const MAC = 'ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»… ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄€‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇ';
+export function sinMojibake(m) {
+  if (!/[√¬]/.test(m)) return m;
+  const b = [];
+  for (const c of m) { const i = MAC.indexOf(c); if (i >= 0) b.push(0x80 + i); else if (c.charCodeAt(0) < 0x80) b.push(c.charCodeAt(0)); else return m; }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(b)); } catch { return m; }
+}
 async function q(promise) {
   const { data, error } = await promise;
-  if (error) throw err(error.message.replace(/^.*?: /, ''));
+  if (error) throw err(sinMojibake(error.message.replace(/^.*?: /, '')));
   return data;
 }
 const rpc = (fn, args) => q(sb.rpc(fn, args));
@@ -116,9 +125,17 @@ export const supabaseStore = {
     if (!password || password.length < 6) throw err('La contraseña necesita 6 caracteres o más.');
     if (!await rpc('alias_libre', { p_alias: alias, p_codigo: codigo || null })) throw err('Ese nombre ya lo usa alguien del grupo. Prueba con otro.');
     const { data, error } = await sb.auth.signUp({ email, password, options: { data: { alias, codigo }, emailRedirectTo: urlApp() } });
-    if (error) throw err(MSG_AUTH(error.message));
+    if (error) {
+      // Ya existe ese acceso: puede ser un intento anterior que se quedó a medias (sin ficha de alumno). Con la misma contraseña, se completa.
+      if (/already registered|already exists/i.test(error.message)) {
+        const { error: e2 } = await sb.auth.signInWithPassword({ email, password });
+        if (e2) throw err(MSG_AUTH(error.message));
+        try { return await trasEntrar({ alias, codigo }); } catch (e) { await sb.auth.signOut(); throw e; }
+      }
+      throw err(MSG_AUTH(error.message));
+    }
     if (!data.session) { const e = err('Te hemos mandado un email. Ábrelo para activar tu cuenta y vuelves aquí ya dentro.'); e.confirmar = true; throw e; }
-    return trasEntrar({ alias, codigo });
+    try { return await trasEntrar({ alias, codigo }); } catch (e) { await sb.auth.signOut(); throw e; }
   },
   async loginCuenta(email, password) {
     const { error } = await sb.auth.signInWithPassword({ email: String(email || '').trim(), password });

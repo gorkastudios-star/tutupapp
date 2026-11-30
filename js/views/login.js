@@ -1,8 +1,8 @@
 // LANDING: la furgo saliendo de gira a pantalla completa y, encima, la cuenta. Para entrar al juego hace falta
 // usuario y contraseña (Gorka, 30/11: «lo primero es una landing… usuario y contraseña… antes de entrar»).
 // Sin email: por dentro, el usuario se convierte en una dirección interna que el alumno nunca ve (Supabase Auth
-// necesita un email; con «Confirm email» apagado no se manda ningún correo). Otras formas de entrar: con el código,
-// alias y PIN que da el profe, o como profe.
+// necesita un email; con «Confirm email» apagado no se manda ningún correo). Sin código ni PIN: todos entran en el grupo
+// abierto. Queda «Soy profe» y, si alguien olvida la contraseña, entrar con la clave (PIN) que le da el profe.
 import { api } from '../data/store.js';
 import { h, toast } from '../ui.js';
 import { CUENTAS } from '../data/config.js';
@@ -56,11 +56,9 @@ export async function render(root, params = {}, app) {
     }
     card.append({ crear: formCrear, entrar: formEntrar, pin: formPin, profe: formProfe, profeNuevo: formProfeNuevo }[modo]());
     if (modo === 'crear' || modo === 'entrar') {
+      // Los alumnos solo necesitan usuario y contraseña; lo del profe queda en un enlace discreto
       card.append(h('div', { class: 'cuenta-otras' },
-        h('span', {}, 'Otras formas de entrar'),
-        h('div', {},
-          h('button', { type: 'button', class: 'btn ghost sm', onclick: () => ir('pin') }, '🔢 Con el código y PIN de mi profe'),
-          h('button', { type: 'button', class: 'btn ghost sm', onclick: () => ir('profe') }, '🎓 Soy profe'))));
+        h('div', {}, h('button', { type: 'button', class: 'btn ghost sm', onclick: () => ir('profe') }, '🎓 Soy profe'))));
     }
   }
 
@@ -96,23 +94,21 @@ export async function render(root, params = {}, app) {
     return formulario([campo('Usuario', u), campo('Contraseña', pw.nodo)], '¡A la furgo!', async () => {
       const t = usuarioValido(u.value);
       try { listo(await api.loginCuenta(emailDe(t), pw.input.value)); } catch (er) { throw conUsuario(er); }
-    }, h('p', { class: 'cuenta-ayuda center' }, '¿Has olvidado la contraseña? Pídele a tu profe un PIN y entra con «el código y PIN de mi profe».'));
+    }, h('p', { class: 'cuenta-ayuda center' }, '¿Has olvidado la contraseña? ', h('button', { type: 'button', class: 'linkbtn', onclick: () => ir('pin') }, 'Entra con la clave que te dé tu profe')));
   }
 
   function formCrear() {
     const u = entrada({ placeholder: 'Ej. Baquetas Locas', autocomplete: 'username', autocapitalize: 'off', maxlength: 20 });
     const pw = clave({ placeholder: 'mínimo 6 caracteres', autocomplete: 'new-password', minlength: 6 });
     const edad = h('input', { type: 'checkbox' });
-    const codigo = entrada({ class: 'input mono', placeholder: 'Ej. NK7QA', maxlength: 6, autocapitalize: 'characters', autocomplete: 'off' });
     return formulario([
       campo('Usuario', u, 'Es tu nombre en el juego y en las listas. Mejor un mote que tu nombre real.'),
       campo('Contraseña', pw.nodo),
-      h('details', { class: 'cuenta-codigo' }, h('summary', {}, '¿Tu profe te ha dado un código de grupo?'), campo('Código de grupo (opcional)', codigo)),
       h('label', { class: 'cuenta-check' }, edad, h('span', {}, 'Tengo 14 años o más, o mi familia está de acuerdo.')),
     ], 'Crear cuenta y entrar', async msg => {
       if (!edad.checked) { msg.textContent = 'Marca la casilla de la edad. Si tienes menos de 14, pide a tu familia o a tu profe que te ayuden.'; return; }
       const t = usuarioValido(u.value);
-      try { listo(await api.registrarAlumno({ alias: t, email: emailDe(t), password: pw.input.value, codigo: codigo.value })); }
+      try { listo(await api.registrarAlumno({ alias: t, email: emailDe(t), password: pw.input.value })); }
       catch (er) { throw conUsuario(er); }
     }, h('p', { class: 'cuenta-ayuda center' }, 'Tu progreso se guarda en tu cuenta y sigues en cualquier móvil.'));
   }

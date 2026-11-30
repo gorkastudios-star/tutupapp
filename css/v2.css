@@ -413,3 +413,4 @@ a.lb-panel:hover { transform: translateY(-3px) rotate(-.4deg); }
 }
 .anotar-btn.en-escena { top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; right: calc(8px + env(safe-area-inset-right, 0px)); padding: 7px 11px; font-size: 13px; opacity: .85; box-shadow: 3px 3px 0 #07051a; }
 .anotar-btn.en-escena:hover, .anotar-btn.en-escena:focus-visible { opacity: 1; }
+.linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
