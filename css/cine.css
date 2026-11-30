@@ -357,3 +357,6 @@
 .cn-opina-txt { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #4b4a5c; background: #15141c; color: #fff; font: 600 14px var(--f-ui); resize: none; }
 .cn-opina.hecha .cn-opina-b { display: none; }
 .cn-mod-sec .cn-opina { margin-top: 0; background: transparent; border-color: #4b4a5c; }
+/* MIX abierto: por encima del cartel de «¡A TOCAR!» y con «Tu cuenta» siempre a la vista arriba */
+.cn-modulo.abierto { z-index: 12; }
+.cn-mod-cuenta { position: sticky; top: -12px; z-index: 1; margin: -12px -10px 0; padding: 12px 10px 8px; background: #24232e; border-bottom: 1px solid #4b4a5c; border-radius: 12px 12px 0 0; }

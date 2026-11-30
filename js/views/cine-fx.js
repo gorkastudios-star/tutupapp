@@ -90,7 +90,7 @@ export function crearModulo({ alCambiar, alPerfil, salir, escena, cuenta } = {})
     clearTimeout(armado); armado = 0; mod.classList.remove('abierto'); alPerfil('salir');
   } }, salir || '');
   const perfil = h('div', { class: 'cn-mod-fila' },
-    h('span', {}, h('b', {}, e.apodo || 'Sin nombre'), h('small', {}, e.banda || '')),
+    h('span', {}, h('b', {}, e.apodo || cuenta || 'Sin nombre'), h('small', {}, e.banda || '')),
     alPerfil ? h('button', { class: 'cn-mod-chip', type: 'button', onclick: () => { mod.classList.remove('abierto'); alPerfil('nombre'); } }, 'Nombre') : null,
     alPerfil ? h('button', { class: 'cn-mod-chip', type: 'button', onclick: () => { mod.classList.remove('abierto'); alPerfil('look'); } }, 'Look') : null,
   );
@@ -119,7 +119,7 @@ export function crearModulo({ alCambiar, alPerfil, salir, escena, cuenta } = {})
   const copia = h('div', { class: 'cn-mod-fila' }, h('span', {}, aviso), h('button', { class: 'cn-mod-chip', type: 'button', onclick: guardarCopia }, 'Guardar copia'), cargarBtn, archivo);
   const seccion = (titulo, ...hijos) => h('div', { class: 'cn-mod-sec' }, h('small', {}, titulo), ...hijos);
   const panel = h('div', { class: 'cn-mod-panel' },
-    cuentaFila ? seccion('Tu cuenta', cuentaFila) : null,
+    cuentaFila ? h('div', { class: 'cn-mod-sec cn-mod-cuenta' }, h('small', {}, 'Tu cuenta'), cuentaFila) : null,
     seccion('Mezcla', h('div', { class: 'cn-mod-faders' }, ...faders)),
     seccion('Juego', h('div', { class: 'cn-mod-fila' }, ...difBtns),
       // El retraso del aparato (pantalla, teclado o batería MIDI) se ajusta también desde aquí, no solo en los bolos
@@ -133,7 +133,7 @@ export function crearModulo({ alCambiar, alPerfil, salir, escena, cuenta } = {})
   const caja = h('button', { class: 'cn-mod-caja', type: 'button', 'aria-label': 'Mezclador' },
     h('span', { class: 'cn-lcd' }, 'MIX'), h('span', { class: 'cn-leds' }, ...leds));
   const mod = h('div', { class: 'cn-modulo' }, panel, caja);
-  caja.addEventListener('click', () => mod.classList.toggle('abierto'));
+  caja.addEventListener('click', () => { mod.classList.toggle('abierto'); panel.scrollTop = 0; }); // siempre se abre por arriba (ahí está «Tu cuenta»)
   // Que tocar el módulo no avance la escena ni toque la batería
   mod.addEventListener('pointerdown', ev => ev.stopPropagation());
   mod.addEventListener('keydown', ev => ev.stopPropagation());
