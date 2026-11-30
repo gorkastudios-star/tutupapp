@@ -364,3 +364,52 @@ a.lb-panel:hover { transform: translateY(-3px) rotate(-.4deg); }
 .cuenta-otras { border-top: 2px dashed rgba(255,255,255,.12); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .cuenta-otras > span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: #8f8ab8; text-align: center; }
 .cuenta-otras > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* Anotar: botón flotante para que el alumno deje notas a su profe desde cualquier pantalla (no en los juegos) */
+.anotar-btn { position: fixed; z-index: 60; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 14px; border-radius: 999px; border: 3px solid #07051a; background: #facc15; color: #07051a; font: 900 14px var(--f-ui, inherit);
+  box-shadow: 4px 4px 0 #07051a; cursor: pointer; }
+.anotar-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #07051a; }
+.anotar-btn:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+.con-barra ~ .anotar-btn, body:has(.tabbar) .anotar-btn { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.anotar-fondo { position: fixed; inset: 0; z-index: 70; background: rgba(7, 5, 26, .6); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+.anotar-hoja { width: 100%; max-width: 460px; background: #151036; color: #f5f3ff; border: 3px solid #07051a; border-radius: 22px; box-shadow: 6px 6px 0 #07051a;
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: env(safe-area-inset-bottom, 0px); }
+.anotar-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.anotar-cab b { font-size: 16px; }
+.anotar-x { appearance: none; border: 0; background: rgba(255,255,255,.08); color: #e9e5ff; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+.anotar-pulgares { display: flex; gap: 8px; }
+.anotar-pulgar { appearance: none; border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); border-radius: 14px; font-size: 24px; padding: 6px 16px; cursor: pointer; }
+.anotar-pulgar[aria-pressed="true"] { border-color: #facc15; background: rgba(250, 204, 21, .18); }
+.anotar-txt { width: 100%; background: rgba(9, 9, 11, .8); border: 1px solid rgba(255,255,255,.16); color: #f5f3ff; border-radius: 12px; padding: 12px 14px; font: 16px var(--f-ui, inherit); resize: vertical; }
+.anotar-msg { margin: 0; font-size: 14px; font-weight: 700; color: #fca5a5; }
+.anotar-msg:empty { display: none; }
+.anotar-ayuda { margin: 0; font-size: 12px; color: #8f8ab8; text-align: center; }
+@media (min-width: 760px) { .anotar-fondo { align-items: center; } }
+
+/* Landing: la furgo de gira a pantalla completa y la cuenta encima */
+.landing { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: #0b0820; color: #f5f3ff; }
+.landing-fondo { position: absolute; inset: 0; background: url(../img/landing/furgo.webp) center 62% / cover no-repeat, radial-gradient(120% 80% at 50% 30%, #3b1d7a 0%, #140c3a 55%, #07051a 100%); }
+.landing-fondo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,5,26,.55) 0%, rgba(7,5,26,.1) 30%, rgba(7,5,26,.15) 55%, rgba(7,5,26,.92) 100%); }
+.landing-cuerpo { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px)); max-width: 1180px; margin: 0 auto; }
+.landing-txt { display: flex; flex-direction: column; gap: 8px; max-width: 560px; }
+.landing-marca { font-size: clamp(46px, 13vw, 92px); line-height: .9; color: #facc15; -webkit-text-stroke: 2px #07051a; text-shadow: 5px 5px 0 #ec4899, 8px 8px 0 #07051a; }
+.landing-lema { margin: 6px 0 0; font-size: clamp(22px, 5.4vw, 38px); line-height: 1.05; font-weight: 900; color: #fff; text-shadow: 3px 3px 0 #07051a; }
+.landing-txt p { margin: 0; font-size: 16px; font-weight: 600; color: #e9e5ff; max-width: 36ch; text-shadow: 0 2px 8px #07051a; }
+.landing-cuenta { margin: 0 auto; width: 100%; }
+@media (min-width: 900px) {
+  .landing-cuerpo { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 32px; }
+  .landing-fondo { background-position: center 58%, center; }
+  .landing-fondo::after { background: linear-gradient(90deg, rgba(7,5,26,.75) 0%, rgba(7,5,26,.2) 45%, rgba(7,5,26,.55) 75%, rgba(7,5,26,.85) 100%); }
+  .landing-cuenta { margin: 0; flex: 0 0 420px; }
+}
+@media (max-width: 899px) {
+  /* En el móvil, la furgo se ve entera entre el título y la tarjeta (la tarjeta queda debajo, al deslizar) */
+  .landing-fondo { bottom: auto; height: 100vh; height: 100dvh; background-position: 50% 72%, center; }
+  .landing-txt { min-height: 62vh; min-height: 62dvh; }
+  .landing { background: linear-gradient(180deg, #0b0820 0, #0b0820 100%); }
+}
+.anotar-btn.en-escena { top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; right: calc(8px + env(safe-area-inset-right, 0px)); padding: 7px 11px; font-size: 13px; opacity: .85; box-shadow: 3px 3px 0 #07051a; }
+.anotar-btn.en-escena:hover, .anotar-btn.en-escena:focus-visible { opacity: 1; }

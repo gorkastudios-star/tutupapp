@@ -1,5 +1,6 @@
 // Panel del profe: tabla de alumnos con su evolución, alta de alumnos (alias + PIN) y accesos.
 import { api } from '../data/store.js';
+import { nombrePantalla } from '../anotar.js';
 import { h, icon, toast, modal, hace, retoDetalle } from '../ui.js';
 import { resumenAlumno } from '../data/stats.js';
 import { SECUENCIA, TITULOS, MEMORIAS, grupoDe } from '../content/cine.js';
@@ -42,7 +43,7 @@ export function mostrarCredenciales(alias, pin) {
 }
 
 // Nombre legible de una escena: «Episodio 2 · El bar: la cuerda»
-export const nombreEscena = id => { if (!id || id === 'general') return 'La app en general'; const m = MEMORIAS.find(x => x[0] === grupoDe(id)); return [m?.[2], TITULOS[id] || id].filter(Boolean).join(' · '); };
+export const nombreEscena = id => { if (!id || id === 'general') return 'La app en general'; if (String(id).startsWith('app:')) return '✏️ ' + nombrePantalla(id.slice(4)); const m = MEMORIAS.find(x => x[0] === grupoDe(id)); return [m?.[2], TITULOS[id] || id].filter(Boolean).join(' · '); };
 const dia = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 // La historia de un alumno: cuántas escenas lleva, cuál es la siguiente y las últimas que ha hecho
 export function bloqueHistoria(partida) {
@@ -62,7 +63,7 @@ export function bloqueHistoria(partida) {
 export function bloqueOpiniones(ops, { titulo = 'Opiniones', conAlias = false, max = 40 } = {}) {
   const arriba = ops.filter(o => o.gusto > 0).length, abajo = ops.filter(o => o.gusto < 0).length;
   return h('div', { class: 'panel col', style: { gap: '8px' } }, h('h2', {}, titulo, ops.length ? h('span', { class: 'tiny dim', style: { marginLeft: '8px' } }, `👍 ${arriba} · 👎 ${abajo}`) : null),
-    !ops.length ? h('p', { class: 'note', style: { margin: 0 } }, 'Aún no hay opiniones. Los alumnos opinan al acabar cada escena, o desde el botón MIX del garaje.')
+    !ops.length ? h('p', { class: 'note', style: { margin: 0 } }, 'Aún no hay opiniones. Los alumnos opinan al acabar cada escena, desde el botón MIX del garaje o con «✏️ Anotar» en cualquier pantalla.')
       : ops.slice(0, max).map(o => h('div', { class: 'row', style: { gap: '8px', alignItems: 'flex-start' } },
         h('span', { style: { fontSize: '18px' } }, o.gusto > 0 ? '👍' : o.gusto < 0 ? '👎' : '✏️'),
         h('div', { class: 'col grow', style: { gap: '1px', minWidth: 0 } },

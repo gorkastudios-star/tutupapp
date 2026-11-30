@@ -6,6 +6,7 @@ import { estado, alGuardar, sincronizar } from './game/estado.js';
 import { avatarSVG } from './game/avatar.js';
 import { franjaMision, hojaResultado, tutus } from './game/mision-ui.js';
 import { iniciarJuice, entrar } from './juice.js';
+import { montarAnotar } from './anotar.js';
 
 const routes = [
   { re: /^\/login$/, view: () => import('./views/login.js'), public: true },
@@ -128,6 +129,7 @@ async function render() {
     cleanup = typeof res === 'function' ? res : null;
     if (!r.game && !r.public) { const tb = app.tabbar(); if (tb) root.append(tb); }
     root.classList.toggle('con-barra', !r.game && !r.public && !!s);
+    montarAnotar(path, s, !!r.game, app);
     entrar(root);
     // Si es una canción de la gira, franja con el objetivo encima del juego
     const mis = s?.rol === 'alumno' ? estado().mision : null;
