@@ -1,0 +1,10 @@
+{
+  "name": "Tutupapp",
+  "short_name": "Tutupapp",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0a1f",
+  "theme_color": "#0c0a1f",
+  "lang": "es",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

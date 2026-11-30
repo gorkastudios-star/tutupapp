@@ -1,0 +1,478 @@
+// TEMPORADA 2 · «La furgoneta» · Euskadi y el norte · aguantar · Nivel 2 «Suena a batería de verdad» (80-120 BPM)
+// Guion según docs/biblia.md (sección 6): en cada episodio el problema suena y la lección es la solución. Montado con molde.js.
+import { temporada, N, A, L, I, IMG, BAR3, LOCAL, PLAZA, CON_ANE, GARAJE, tirada } from './molde.js';
+
+const toma = (g, o = {}) => tirada(g, { ...o, jam: { compases: 8, ...(o.jam || {}) } });
+const ROCK = { hh: 'xxxxxxxx', bd: 'x...x...', sd: '..x...x.' };
+// Los dos últimos ritmos de la T1, para el repaso intercalado del ep. 9
+const DE_T1 = [
+  { nombre: 'Ritmo de rock básico', patron: ROCK, sub: 2, bpm: 90 },
+  { nombre: 'Bombo en la «y»', patron: { hh: 'xxxxxxxx', bd: 'x..xx...', sd: '..x...x.' }, sub: 2, bpm: 85 },
+];
+
+const EPS = [
+  // ================= 9 · ABRE EL CHARLES · Vitoria =================
+  { n: 9, t: 'Abre el charles', frioTitulo: 'la prueba de sonido',
+    frio: 'Una sala de verdad. Doscientas personas de aforo. Y un técnico de sonido que se quita los cascos y te mira como si hubieras roto algo.',
+    repaso: ['Repaso de las fiestas: si te pierdes en mitad de la canción, ¿qué haces?', [['Vuelvo a entrar en el uno siguiente.', 'Eso. Fallar y volver a entrar es parte de la canción.'], ['Paro y pido perdón.', 'Nunca. La canción sigue: vuelves a entrar en el uno.'], ['Toco más fuerte.', 'Más fuerte no arregla nada: vuelve a entrar en el uno.']], 0],
+    frioGuion: [
+      { pagina: [
+        N('Vitoria. Sábado. La primera sala de la gira, con camerino y todo (un sofá y una nevera vacía).', { foco: '50% 40%', zoom: 1.2 }),
+        N('La furgoneta prestada de Txomin huele a bocadillo de tortilla. Iker dice que es «olor a rock».', { foco: '20% 60%', zoom: 1.6 }),
+      ] },
+      I('Primer bolo fuera de casa. Si sale mal, nadie nos conoce. Si sale bien, tampoco.', 'mesa', { cam: 'iker' }),
+      L('Qué optimista te levantas.', 'mesa', { cam: 'leire' }),
+      N('El TÉCNICO, en la prueba de sonido: «A ver la batería sola. Charles, caja, bombo.»'),
+      N('Tocas el ritmo de las fiestas. El técnico frunce el ceño: «Tu charles no respira. Suena a pared. Todo el rato chic-chic-chic. Ábrelo alguna vez, chaval.»'),
+      A('No lo dice con mala leche. Lo dice porque tiene razón.', 'mesa', { cam: 'ane' }),
+      I('Yo le habría tirado la cerveza.', 'mesa', { cam: 'iker' }),
+      A('Por eso tú no eres el que aprende. Venga: al camerino, que hay media hora.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'Rock con el charles abierto en la «y» del 4', patron: { hh: 'xxxxxxxo', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 90 },
+    clase: { titulo: 'El camerino',
+      explica: [
+        A('El charles son dos platos. Con el pie los juntas: «chic». Si levantas el pie, se separan y suenan: «tsss».'),
+        A('El truco del pop-rock: en la «y» del cuatro abres, y en el uno siguiente cierras con el pie. Como una respiración antes de empezar otra vez.', 'senala',
+          { pizarra: { patron: { hh: 'xxxxxxxo', bd: 'x...x...', sd: '..x...x.' }, sub: 2 } }),
+        A('En el pentagrama, el abierto lleva un circulito encima. El cerrado, nada (o una cruz pequeña).', 'explica'),
+        A('El pie izquierdo trabaja: sube en la «y» del cuatro, baja justo en el uno. Si bajas tarde, se queda zumbando.', 'senala'),
+      ],
+      pasos: [
+        { nombre: 'Charles solo, abierto en la «y» del 4', patron: { hh: 'xxxxxxxo' }, sub: 2, bpm: 80, ok: 'Eso es respirar. Ahora con todo.' },
+        { nombre: 'El ritmo entero con el charles que respira', patron: { hh: 'xxxxxxxo', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 85, otraVez: 'Casi. Cierra con el pie justo en el uno.' },
+      ],
+      pregunta: ['¿Cuándo se cierra el charles abierto?', [['En el uno siguiente, con el pie.', 'Eso: abres en la «y» del cuatro y cierras en el uno.'], ['Cuando se para solo.', 'No: lo cierras tú con el pie, en el uno.'], ['Nunca.', 'Si no lo cierras, la canción se queda zumbando. En el uno.']], 0],
+    },
+    manos: { nombre: 'Dobles con rebote (D D I I)', patron: { sd: 'xxxxxxxx' }, sub: 2, bpm: 70, otraVez: 'Otra vez. El segundo golpe lo da el rebote, no el brazo.' },
+    solo: { intro: 'El camerino. Un pad de goma encima de la nevera vacía. El técnico ha dejado la puerta abierta: te está oyendo.',
+      hilo: [N('Al salir, el técnico te para en el pasillo: «Por cierto: yo trabajé con un batería que se llamaba Unai. Tocaba exactamente así de cuadrado. ¿Le conocéis?»'), A('Vamos, que empezamos.', 'base')] },
+    banda: { titulo: 'el bolo de Vitoria',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Las once. La sala, medio llena. Medio llena es mucho más de lo que esperabais.'),
+        L('¡Buenas noches, Vitoria! ¡Somos {banda} y venimos de Galdakao en una furgoneta que huele a tortilla!', 'animo', { cam: 'leire' }),
+        toma({ nombre: 'Con el charles que respira', patron: { hh: 'xxxxxxxo', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 95 }, {
+          jam: { sucesos: [{ compas: 2, sello: 'TSSS…', color: '#fde047' }, { compas: 5, poses: { iker: 'rie' }, dice: { p: 'iker', t: '¡Ahora sí respira!' } }] },
+          pista: 'El charles abre en la «y» del 4', reac: { leire: 'animo', iker: 'rie' }, ok: L('¡Ha sonado a disco!', 'animo'), otraVez: 'Otra vez desde el estribillo. Abre en la «y» del cuatro.' }),
+        N('El técnico levanta el pulgar desde la mesa. Solo un poco. Pero lo levanta.'),
+      ],
+      preguntas: [['Para abrir el charles, ¿qué haces con el pie izquierdo?', [['Lo levanto.', 'Eso: al levantar, los platos se separan y suenan.'], ['Lo piso más fuerte.', 'Al revés: pisar lo cierra. Para abrir, levantas.'], ['Nada, es con la mano.', 'La mano golpea; el pie decide si está abierto o cerrado.']], 0]],
+      gancho: [
+        N('En el camerino, el técnico os da un pendrive: «Os he grabado. Y una cosa: el tal Unai… está en Berlín. O estaba.»'),
+        A('Guárdalo. Mañana, Donosti.', 'base', { cam: 'ane' }),
+      ] } },
+
+  // ================= 10 · TA-KA-DI-MI · Donosti =================
+  { n: 10, t: 'Ta-ka-di-mi', frioTitulo: 'el reto',
+    frio: 'Backstage de Donosti. El batería de la otra banda hace con el bombo algo que tu pie no ha hecho nunca. Y te sonríe.',
+    repaso: ['Repaso: ¿en qué parte del compás se abre el charles en el ritmo de pop-rock?', [['En la «y» del cuatro.', 'Eso: respira justo antes del uno.'], ['En el uno.', 'En el uno se cierra. Se abre en la «y» del cuatro.'], ['En el dos.', 'En el dos va la caja. El charles abre en la «y» del cuatro.']], 0],
+    frioGuion: [
+      N('Donosti. Una sala junto al puerto. Compartís cartel con Lurrun, una banda de aquí que lleva tres discos.'),
+      N('JON, el batería de Lurrun, calentando en un pad: «¿Vosotros sois los de las pajitas? Me han hablado de ti.»'),
+      I('Mal, seguro.', 'mesa', { cam: 'iker' }),
+      N('JON: «Bien, raro. A ver: ¿esto lo sacas?» Y toca con el bombo tres golpes donde tú solo sabes meter dos.'),
+      L('Uy. Eso ha sido un reto. Lo he visto en mil películas.', 'mesa', { cam: 'leire' }),
+      A('Son semicorcheas. Cuatro notas por pulso. Tienes dos horas.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'Bombo a semicorcheas', patron: { hh: 'x.x.x.x.x.x.x.x.', bd: 'x..x....x.x.....', sd: '....x.......x...' }, sub: 4, bpm: 75, estilo: 'funk' },
+    clase: { titulo: 'La furgoneta aparcada',
+      explica: [
+        A('Hasta ahora partías el pulso en dos: «un-y». Hoy lo partimos en cuatro: semicorcheas.'),
+        A('Para contarlas usamos sílabas: «ta-ka-di-mi». «Ta» cae en el número, «di» en la «y», y «ka» y «mi» entre medias.', 'senala',
+          { pizarra: { patron: { sd: 'xxxxxxxxxxxxxxxx' }, sub: 4 } }),
+        A('En el pentagrama, la semicorchea lleva dos barras en vez de una. Mira: cuatro notas unidas por dos barras, un pulso.', 'explica'),
+        A('El bombo de Jon cae en el «ta» del uno y en el «mi» del uno: el último trocito antes del dos. Y el pie arriba, el talón levantado: así tiene más fuerza.', 'senala',
+          { pizarra: { patron: { bd: 'x..x....x.x.....' }, sub: 4 } }),
+      ],
+      pasos: [
+        { nombre: 'Contar ta-ka-di-mi en la caja', patron: { sd: 'xxxxxxxxxxxxxxxx' }, sub: 4, bpm: 55, ok: 'Eso es contar en cuatro. Ahora el pie.' },
+        { nombre: 'Bombo en el «ta» y en el «mi»', patron: { hh: 'x.x.x.x.x.x.x.x.', bd: 'x..x....x.......' }, sub: 4, bpm: 65 },
+        { nombre: 'El ritmo de Jon entero', patron: { hh: 'x.x.x.x.x.x.x.x.', bd: 'x..x....x.x.....', sd: '....x.......x...' }, sub: 4, bpm: 70, otraVez: 'Casi. Talón arriba y cuenta ta-ka-di-mi.' },
+      ],
+      pregunta: ['¿Cuántas semicorcheas caben en un pulso?', [['Cuatro: ta-ka-di-mi.', 'Eso.'], ['Dos.', 'Dos son corcheas. Semicorcheas, cuatro.'], ['Tres.', 'Tres sería un tresillo. Semicorcheas, cuatro.']], 0],
+    },
+    manos: { nombre: 'Golpe con rebote y golpe muerto', patron: { sd: 'x.x.x.x.' }, sub: 2, bpm: 70, otraVez: 'Otra vez. Uno rebota, el siguiente se queda pegado al parche.' },
+    solo: { hilo: [N('Jon pasa por detrás y te deja algo encima del pad: una baqueta partida por la mitad.'), N('JON: «Se me rompió en mi primer bolo. Para que te acuerdes de que a todos nos pasa.»')] },
+    banda: { titulo: 'el reto de Donosti',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'base' } },
+        N('Lurrun os deja la última canción de su bolo: «la tocáis vosotros». Toda la sala mira.'),
+        I('Sin presión, ¿eh? Solo una sala llena y el batería que te ha retado.', 'brazos', { cam: 'iker' }),
+        toma({ nombre: 'El ritmo de Jon, con la banda', patron: { hh: 'x.x.x.x.x.x.x.x.', bd: 'x..x....x.x.....', sd: '....x.......x...' }, sub: 4, bpm: 80, estilo: 'funk' }, {
+          jam: { sucesos: [{ compas: 3, sello: 'TA-KA-DI-MI', color: '#fde047' }, { compas: 6, dice: { p: 'leire', t: '¡Jon está bailando!' }, poses: { leire: 'animo' } }] },
+          pista: 'Semicorcheas en el bombo, talón arriba', reac: { leire: 'animo', iker: 'rie', ane: 'rie' }, ok: A('Has ganado el reto sin ganar a nadie. Así se hace.', 'rie'), otraVez: 'Otra vez. Cuenta ta-ka-di-mi y deja que el pie caiga en el «mi».' }),
+      ],
+      preguntas: [['¿Dónde cae el «mi» de ta-ka-di-mi?', [['Justo antes del pulso siguiente.', 'Eso: es el último trocito del pulso.'], ['En el número.', 'En el número cae el «ta».'], ['En la «y».', 'En la «y» cae el «di».']], 0]],
+      gancho: [
+        N('Jon y tú acabáis cambiando trucos en la escalera de incendios hasta las tres. Él te enseña el pie; tú, las pajitas.'),
+        L('Mañana Bilbao. Y luego un bar donde Iker no se caiga del escenario.', 'rie', { cam: 'leire' }),
+        I('Yo nunca me he caído de un escenario.', 'brazos', { cam: 'iker' }),
+        L('Todavía.', 'rie', { cam: 'leire' }),
+      ] } },
+
+  // ================= 11 · FANTASMAS · Bilbao =================
+  { n: 11, t: 'Fantasmas', frioTitulo: 'la caída',
+    frio: 'Iker da un paso atrás para hacer su pose de guitarrista. Detrás no hay escenario.',
+    repaso: ['Repaso: ¿con qué sílabas se cuentan las semicorcheas?', [['Ta-ka-di-mi.', 'Eso.'], ['Un-y-dos-y.', 'Eso son corcheas. Semicorcheas: ta-ka-di-mi.'], ['Tri-pli.', 'Eso es para tresillos. Semicorcheas: ta-ka-di-mi.']], 0],
+    frioGuion: [
+      N('Bilbao. Un bar de Bilbao La Vieja con un escenario de medio metro de alto. Lo justo para caerse.'),
+      I('Hoy me lanzo al público.', 'mesa', { cam: 'iker' }),
+      L('El público son once personas y un perro.', 'mesa', { cam: 'leire' }),
+      I('Pues al perro.', 'mesa', { cam: 'iker' }),
+      A('Hoy os enseño algo que nadie oye y que sostiene la canción entera. Las notas fantasma.', 'mesa', { cam: 'ane' }),
+      L('¿Como tus fantasmas, Ane? Que nunca nos cuentas.', 'mesa', { cam: 'leire' }),
+      N('Ane remueve el café. No contesta.'),
+    ],
+    ritmo: { nombre: 'Rock con notas fantasma en la caja', patron: { hh: 'xxxxxxxx', bd: 'x...x...', sd: '.gx..gx.' }, sub: 2, bpm: 80 },
+    clase: { titulo: 'El almacén del bar',
+      explica: [
+        A('Una nota fantasma es un golpe de caja tan suave que casi no se oye. Casi. Pero si lo quitas, el ritmo se queda cojo.'),
+        A('Se escribe entre paréntesis. Y se toca con la baqueta a dos dedos del parche: la altura decide el volumen, no la fuerza.', 'senala',
+          { pizarra: { patron: { hh: 'xxxxxxxx', bd: 'x...x...', sd: '.gx..gx.' }, sub: 2 } }),
+        A('Hay cuatro golpes, y con ellos lo haces todo. Full: arriba y vuelve arriba. Down: arriba y te quedas abajo, para el acento. Tap: abajo y abajo, el fantasma. Up: abajo y subes, para preparar el siguiente acento.', 'explica'),
+      ],
+      pasos: [
+        { nombre: 'Acento y fantasmas en la caja', patron: { sd: 'xggxxggx' }, sub: 2, bpm: 70, ok: 'Fuerte, suave, suave. Eso es contar con el volumen.' },
+        { nombre: 'Caja con fantasmas y charles', patron: { hh: 'xxxxxxxx', sd: '.gx..gx.' }, sub: 2, bpm: 70 },
+        { nombre: 'El ritmo entero con fantasmas', patron: { hh: 'xxxxxxxx', bd: 'x...x...', sd: '.gx..gx.' }, sub: 2, bpm: 75, otraVez: 'Casi. El fantasma, bajito: a dos dedos del parche.' },
+      ],
+      pregunta: ['¿Qué golpe usas para una nota fantasma?', [['El tap: abajo y abajo.', 'Eso: empieza y acaba cerca del parche.'], ['El down: arriba y abajo.', 'El down es para el acento. El fantasma es tap.'], ['El full: arriba y arriba.', 'El full suena entero. El fantasma es tap.']], 0],
+    },
+    manos: { nombre: 'Acento y tres taps (down, tap, tap, up)', patron: { sd: 'xgggxggg' }, sub: 2, bpm: 70, otraVez: 'Otra vez. El acento arriba, los taps a dos dedos.' },
+    solo: { hilo: [N('Por la ventana del almacén ves a Ane fuera, sola, tamborileando en la barandilla con los dedos. Cuando te ve, para.')] },
+    banda: { titulo: 'el bolo de Bilbao',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Segunda canción. Iker da un paso atrás. Y se cae. Del todo. La guitarra suena sola, colgada del cable.'),
+        { cam: 'iker', poses: { iker: 'susto' } },
+        A('¡Seguid! ¡Que no se pare!', 'senala', { cam: 'ane' }),
+        toma({ nombre: 'Sostener la canción con los fantasmas', patron: { hh: 'xxxxxxxx', bd: 'x...x...', sd: '.gx..gx.' }, sub: 2, bpm: 85 }, {
+          jam: { sucesos: [{ compas: 1, sello: '¡IKER AL SUELO!', color: '#fb923c' }, { compas: 4, dice: { p: 'leire', t: '¡Aguanta la caja!' } }, { compas: 7, poses: { iker: 'rie' }, dice: { p: 'iker', t: '¡Estoy bien! ¡Estoy bien!' } }] },
+          pista: 'Que la canción no se pare: fantasmas y caja', reac: { iker: 'rie', leire: 'animo' }, ok: L('¡Ni se ha notado! Bueno, un poco. Pero ha quedado épico.', 'rie'), otraVez: 'Otra vez. Lo que no se oye es lo que la sostiene.' }),
+        I('Lo he hecho a propósito. Era parte del show.', 'brazos', { cam: 'iker' }),
+        L('Sí, el show «me caigo y lloro».', 'rie', { cam: 'leire' }),
+      ],
+      preguntas: [['¿Qué decide el volumen de un golpe?', [['La altura de la baqueta.', 'Eso: más alto, más fuerte. Sin apretar.'], ['La fuerza del brazo.', 'Apretar solo te cansa. La altura decide.'], ['El tamaño de la baqueta.', 'Algo influye, pero lo que decide es la altura.']], 0]],
+      gancho: [
+        N('Ya en la furgo, el perro del bar os sigue hasta la puerta. Leire quiere adoptarlo. Iker dice que es su fan.'),
+        A('Mañana Pamplona. Sala grande. Allí no llega el charles al fondo.', 'base', { cam: 'ane' }),
+      ] } },
+
+  // ================= 12 · LA CAMPANA · Pamplona =================
+  { n: 12, t: 'La campana', frioTitulo: 'la sala grande',
+    frio: 'Desde la última fila de la sala de Pamplona, el charles no se oye. Ni el tuyo ni el de nadie.',
+    repaso: ['Repaso: ¿cómo se escribe una nota fantasma?', [['Entre paréntesis.', 'Eso.'], ['Con un circulito.', 'El circulito es el charles abierto. El fantasma, entre paréntesis.'], ['Más grande.', 'Al revés: entre paréntesis, porque casi no suena.']], 0],
+    frioGuion: [
+      N('Pamplona. Una sala de seiscientas personas. Tocáis de teloneros de un grupo que llena.'),
+      L('Seiscientas. Seis. Cientas.', 'mesa', { cam: 'leire' }),
+      I('Seiscientas personas viéndome tocar. Por fin el mundo está en su sitio.', 'mesa', { cam: 'iker' }),
+      A('En la prueba, me he ido al fondo. El charles no llega. En el estribillo, la canción se queda pequeña.', 'mesa', { cam: 'ane' }),
+      A('Para eso está el ride: el plato grande. Y su campana, que llega hasta la puerta de la calle.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'El ride en el estribillo', patron: { rd: 'xxxxxxxx', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 95 },
+    clase: { titulo: 'El escenario vacío',
+      explica: [
+        A('El ride es el plato grande, de 20 o 22 pulgadas, a tu derecha. Tiene cuerpo, que suena «ting» largo, y campana, el bulto del centro, que suena «ping» y corta como un cuchillo.'),
+        A('Regla de oro: en la estrofa, charles. En el estribillo, ride. La canción se abre como una puerta.', 'senala', { pizarra: { patron: { rd: 'xxxxxxxx', bd: 'x...x...', sd: '..x...x.' }, sub: 2 } }),
+        A('Y dos trucos para la caja. Rimshot: golpeas parche y aro a la vez, un disparo. Cross-stick: la baqueta tumbada sobre el aro, un «toc» de madera, para baladas.', 'explica'),
+        A('En el pentagrama, el ride va en la línea de arriba, con una cruz. La campana, con un rombo.', 'explica'),
+      ],
+      pasos: [
+        { nombre: 'Ride a corcheas', patron: { rd: 'xxxxxxxx' }, sub: 2, bpm: 85 },
+        { nombre: 'De la estrofa al estribillo: ride, bombo y caja', patron: { rd: 'xxxxxxxx', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 90, ok: 'Así se abre una canción.' },
+      ],
+      pregunta: ['¿Dónde va el ride normalmente?', [['En el estribillo.', 'Eso: la estrofa con charles y el estribillo con ride.'], ['En la intro.', 'Puede, pero lo normal es el estribillo.'], ['Nunca, es de jazz.', 'Se usa en el jazz y también en el rock, en los estribillos.']], 0],
+    },
+    manos: { nombre: 'Single stroke a semicorcheas (D I D I)', patron: { sd: 'xxxxxxxxxxxxxxxx' }, sub: 4, bpm: 60 },
+    solo: { hilo: [N('Te llega un mensaje de un número desconocido: «Hola. Somos un estudio de Bilbao. Nos ha pasado vuestro bolo de Vitoria un técnico. ¿Grabaríais una maqueta?»')] },
+    banda: { titulo: 'el bolo de Pamplona',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Seiscientas personas que no han venido a veros. Están pidiendo cervezas. Hablando. Mirando el móvil.'),
+        L('Cuando entre el estribillo, quiero que se den la vuelta.', 'animo', { cam: 'leire' }),
+        toma({ nombre: 'Del charles al ride', patron: { rd: 'xxxxxxxx', bd: 'x...x...', sd: '..x...x.' }, sub: 2, bpm: 100 }, {
+          jam: { sucesos: [{ compas: 1, sello: 'ESTRIBILLO: ¡RIDE!', color: '#fde047' }, { compas: 5, poses: { leire: 'animo' }, dice: { p: 'leire', t: '¡Se han dado la vuelta!' } }] },
+          pista: 'Estribillo: ride, bombo y caja', reac: { leire: 'animo', iker: 'rie', ane: 'rie' }, ok: I('Seiscientas personas. Lo que yo decía.', 'rie'), otraVez: 'Otra vez el estribillo. Que el ride suene largo.' }),
+      ],
+      preguntas: [['¿Qué es un rimshot?', [['Parche y aro a la vez.', 'Eso: un disparo.'], ['La baqueta tumbada sobre el aro.', 'Eso es el cross-stick. El rimshot es parche y aro a la vez.'], ['Golpear el bombo.', 'No: es en la caja, parche y aro a la vez.']], 0]],
+      gancho: [
+        N('Le enseñas el mensaje del estudio a la banda.'),
+        L('¡Una maqueta! ¡Nuestra! ¡Con nuestras canciones!', 'animo', { cam: 'leire' }),
+        A('Primero llegar a Logroño. Que la furgo hace un ruido raro.', 'base', { cam: 'ane' }),
+      ] } },
+
+  // ================= 13 · MEDIO COMPÁS · una gasolinera =================
+  { n: 13, t: 'Medio compás', frioTitulo: 'la avería',
+    frio: 'La furgoneta tose, tose otra vez y se para en el arcén. Gasolinera a doscientos metros. Grúa en tres horas.',
+    repaso: ['Repaso: ¿qué plato llevas en el estribillo para que llegue al fondo?', [['El ride.', 'Eso: el ride, y su campana si quieres que corte.'], ['El crash.', 'El crash es para acentos. El estribillo, con ride.'], ['El charles cerrado.', 'Eso es la estrofa. El estribillo, ride.']], 0],
+    frioGuion: [
+      N('Una gasolinera en mitad de la nada, entre Pamplona y Logroño. Una máquina de café que da café y a veces sopa.'),
+      I('Tres horas. Mañana tocamos. Y la canción nueva de Leire tiene un cambio a mitad de compás que no nos sale.', 'mesa', { cam: 'iker' }),
+      L('Mi canción no tiene la culpa de que tú no cuentes.', 'mesa', { cam: 'leire' }),
+      A('Tenemos los pads de goma y una mesa de picnic. Con eso ya somos banda. Venga.', 'mesa', { cam: 'ane' }),
+    ],
+    fondos: { frio: BAR3, clase: CON_ANE(PLAZA), banda: PLAZA },
+    ritmo: { nombre: 'Ritmo y fill de medio compás', patron: ROCK, ultimo: { hh: 'xxxx....', bd: 'x.......', sd: '..x.xxxx' }, sub: 2, bpm: 85 },
+    clase: { titulo: 'La mesa de picnic',
+      explica: [
+        A('En la canción de Leire, el estribillo empieza a mitad de compás. El fill no tiene un compás entero: tiene la mitad. Dos pulsos.'),
+        A('Así que el ritmo hasta el dos, y en el tres y el cuatro, corcheas en la caja. Y al uno: estribillo.', 'senala', { pizarra: { patron: { hh: 'xxxx....', bd: 'x.......', sd: '..x.xxxx' }, sub: 2 } }),
+        A('Y ya que estamos, dos figuras nuevas. La negra con puntillo dura un pulso y medio: el puntillo le suma la mitad. La ligadura une dos notas en una sola, más larga.', 'explica',
+          { pizarra: { patron: { bd: 'x..x....' }, sub: 2 } }),
+        A('Ese bombo de ahí: negra con puntillo y corchea. Uno… y la «y» del dos. Lo oirás en mil canciones.', 'senala'),
+      ],
+      pasos: [
+        { nombre: 'Fill de medio compás solo', patron: { hh: 'xxxx....', bd: 'x.......', sd: '..x.xxxx' }, sub: 2, bpm: 75 },
+        { nombre: 'Bombo con puntillo: negra con puntillo y corchea', patron: { hh: 'xxxxxxxx', bd: 'x..x....', sd: '..x...x.' }, sub: 2, bpm: 80 },
+      ],
+      pregunta: ['¿Cuánto dura una negra con puntillo?', [['Un pulso y medio.', 'Eso: el puntillo suma la mitad.'], ['Dos pulsos.', 'Dos sería una blanca. Con puntillo, un pulso y medio.'], ['Medio pulso.', 'Eso es una corchea. Negra con puntillo: uno y medio.']], 0],
+    },
+    manos: { nombre: 'Paradiddle por los pads (D I D D · I D I I)', patron: { sd: 'xxxxxxxx' }, sub: 2, bpm: 75 },
+    solo: { intro: 'La mesa de picnic de la gasolinera. Un pad de goma. Diez minutos al día valen más que una hora el domingo: hoy toca sacarlos de donde sea.',
+      hilo: [N('Un camionero se acerca con un café: «¿Sois famosos?». Iker dice que sí. Leire dice que todavía no. El camionero os pide una foto igual.')] },
+    banda: { titulo: 'el ensayo de la gasolinera',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Ensayáis en la explanada, con los pads y la guitarra sin enchufar. Dos camioneros y la cajera hacen de público.'),
+        toma({ nombre: 'La canción de Leire, con el fill de medio compás', patron: ROCK, ultimo: { hh: 'xxxx....', bd: 'x.......', sd: '..x.xxxx' }, sub: 2, bpm: 90 }, {
+          jam: { sucesos: [{ compas: 8, sello: '¡MEDIO COMPÁS!', color: '#fde047' }] },
+          pista: 'Último compás: ritmo hasta el dos y fill en el tres y el cuatro', reac: { leire: 'animo', iker: 'rie' }, ok: L('¡Ha entrado! ¡Ha entrado el estribillo donde tenía que entrar!', 'animo'), otraVez: 'Otra vez. Cuenta: uno, dos, y fill en el tres.' }),
+        N('La cajera aplaude con la escoba. Llega la grúa.'),
+      ],
+      preguntas: [['En un fill de medio compás, ¿cuántos pulsos tienes?', [['Dos.', 'Eso: la mitad de cuatro.'], ['Uno.', 'Uno sería un cuarto. Medio compás de 4/4 son dos pulsos.'], ['Cuatro.', 'Cuatro es el compás entero. La mitad, dos.']], 0]],
+      gancho: [
+        N('El mecánico de la grúa: «Esto es la correa. Mañana la tenéis.» Mañana es la boda de Logroño.'),
+        I('Una boda. Hemos acabado tocando en bodas.', 'brazos', { cam: 'iker' }),
+        L('Pagan el triple que una sala. Calla.', 'rie', { cam: 'leire' }),
+      ] } },
+
+  // ================= 14 · TRES, SEIS Y DOCE · una boda en Logroño =================
+  { n: 14, t: 'Tres, seis y doce', frioTitulo: 'la boda',
+    frio: 'La novia te coge del brazo: «Para el primer baile, un vals. Es lo único que os pido.» Tú no has tocado un vals en tu vida.',
+    repaso: ['Repaso: ¿qué suma el puntillo a una nota?', [['La mitad de lo que dura.', 'Eso.'], ['El doble.', 'No: la mitad.'], ['Nada, es decoración.', 'Suma la mitad de lo que dura.']], 0],
+    frioGuion: [
+      N('Logroño. Una boda en una bodega. Doscientos invitados, un cordero entero y un tío que ya ha pedido «Paquito el Chocolatero» cuatro veces.'),
+      L('Y para el baile de los novios, mi balada. En seis por ocho. Ya está hablado.', 'mesa', { cam: 'leire' }),
+      I('La novia ha pedido un vals. Un vals es tres por cuatro. Tu balada no es un vals.', 'mesa', { cam: 'iker' }),
+      L('¡Es lo mismo! Tres y seis, seis y tres.', 'mesa', { cam: 'leire' }),
+      I('No es lo mismo. Y lo sé porque lo he buscado hace cinco minutos.', 'mesa', { cam: 'iker' }),
+      A('Los dos tenéis un poco de razón y los dos estáis gritando. Clase. Ya.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'Vals (3/4)', patron: { bd: 'x..', sd: '.xx' }, pulsos: 3, compasTxt: '3/4', bpm: 90, estilo: 'balada' },
+    clase: { titulo: 'La bodega',
+      explica: [
+        A('El número de arriba dice cuántos pulsos tiene el compás. El de abajo, qué figura es el pulso: un 4 es la negra; un 8, la corchea.'),
+        A('El vals es 3/4: tres negras por compás. UN-dos-tres, UN-dos-tres. Bombo en el uno, caja suave en el dos y el tres.', 'senala', { pizarra: { patron: { bd: 'x..', sd: '.xx' }, pulsos: 3, compasTxt: '3/4' } }),
+        A('El 6/8 tiene seis corcheas, pero se siente en dos: UN-dos-tres-DOS-dos-tres. El 3/4 son tres de dos; el 6/8, dos de tres. Iker tiene razón: no es lo mismo.', 'explica',
+          { pizarra: { patron: { hh: 'xxxxxx', bd: 'x.....', sd: '...x..' }, pulsos: 6, compasTxt: '6/8' } }),
+        A('Y para salir de la iglesia, el pasacalles: 2/4, dos pulsos, como una marcha. Y el 12/8 es el blues lento: cuatro grupos de tres.', 'explica'),
+        L('Vale. Tres de dos. Dos de tres. Ya. Me lo apunto en la mano.', 'base'),
+      ],
+      pasos: [
+        { nombre: 'Vals: bombo en el uno, caja en el dos y el tres', patron: { bd: 'x..', sd: '.xx' }, pulsos: 3, compasTxt: '3/4', bpm: 85 },
+        { nombre: 'La balada de Leire en 6/8', patron: { hh: 'xxxxxx', bd: 'x.....', sd: '...x..' }, pulsos: 6, compasTxt: '6/8', bpm: 120, otraVez: 'Casi. Siéntelo en dos: UN-dos-tres, DOS-dos-tres.' },
+        { nombre: 'Pasacalles en 2/4', patron: { bd: 'x.x.', sd: '.x.x' }, sub: 2, pulsos: 2, compasTxt: '2/4', bpm: 100 },
+      ],
+      pregunta: ['¿Cuál es la diferencia entre 3/4 y 6/8?', [['3/4 son tres de dos; 6/8, dos de tres.', 'Eso es: suenan distinto aunque tengan seis corcheas.'], ['Ninguna.', 'Sí la hay: 3/4 se siente en tres; 6/8, en dos.'], ['El 6/8 es más rápido.', 'No va de velocidad: va de cómo se agrupa.']], 0],
+    },
+    manos: { nombre: 'Golpes en grupos de tres, acento en el primero', patron: { sd: 'xggxggxggxgg' }, sub: 3, bpm: 60 },
+    solo: { hilo: [N('Leire e Iker no se hablan. Ella ensaya su balada en el patio; él, el vals, en la cocina. El cordero los mira a los dos.')] },
+    banda: { titulo: 'el primer baile',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'base' } },
+        N('Las luces bajan. Los novios salen a la pista. Doscientas personas esperan el vals.'),
+        A('Un vals. Para ellos. Luego, tu balada. Las dos cosas, Leire.', 'senala', { cam: 'ane' }),
+        toma({ nombre: 'El vals de los novios', patron: { bd: 'x..', sd: '.xx' }, pulsos: 3, compasTxt: '3/4', bpm: 90, estilo: 'balada' }, {
+          jam: { sucesos: [{ compas: 2, sello: 'UN-DOS-TRES', color: '#fde047' }, { compas: 6, dice: { p: 'leire', t: '¡La novia está llorando!' } }] },
+          pista: 'Vals: UN-dos-tres', reac: { leire: 'animo', ane: 'rie' }, ok: N('La novia llora. El novio la pisa. Los dos se ríen. Doscientas personas aplauden.') }),
+        N('Y después, la balada de Leire en 6/8. Nadie la ha pedido. Media pista se queda bailando igual.'),
+      ],
+      preguntas: [['¿Qué dice el número de abajo de un compás?', [['Qué figura es el pulso.', 'Eso: 4 es la negra; 8, la corchea.'], ['Cuántos compases hay.', 'No: dice qué figura es el pulso.'], ['La velocidad.', 'La velocidad son los BPM. El número de abajo dice la figura del pulso.']], 0]],
+      gancho: [
+        N('En la furgoneta, de vuelta, nadie habla. Iker mira por la ventana. Leire, el móvil. La discusión no ha acabado: solo se ha callado.'),
+        A('Mañana hay que decidir el repertorio de la maqueta. Y tal como estamos…', 'base', { cam: 'ane' }),
+      ] },
+    sigue: '/cine/marco-2' },
+
+  // ================= 15 · SHUFFLE · un bar de blues en Burgos =================
+  { n: 15, t: 'Shuffle', frioTitulo: 'el bar de blues',
+    frio: 'Un viejo con una armónica te escucha tocar y niega con la cabeza: «Tú tienes el swing. El pie, no.»',
+    repaso: ['Repaso: ¿cuántos pulsos se sienten en un 6/8?', [['Dos, de tres corcheas cada uno.', 'Eso.'], ['Seis.', 'Hay seis corcheas, pero se siente en dos.'], ['Tres.', 'Eso es el 3/4. El 6/8, en dos.']], 0],
+    frioGuion: [
+      N('Burgos. Un bar de blues con fotos firmadas hasta en el techo. El dueño, Fermín, toca la armónica desde los años setenta.'),
+      N('FERMÍN: «¿Una banda de rock? Bueno. Esta noche se toca blues. Si no, no tocáis.»'),
+      I('Yo con blues me defiendo. Tengo tres canciones.', 'mesa', { cam: 'iker' }),
+      L('¿Ya os habláis vosotros dos, o seguimos con lo de la boda?', 'mesa', { cam: 'leire' }),
+      I('…Que tenías razón con lo del 6/8. En parte.', 'mesa', { cam: 'iker' }),
+      A('Esto es lo más bonito que ha dicho Iker en su vida. Que conste.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'Shuffle (corcheas de tresillo)', patron: { hh: 'x.xx.xx.xx.x', bd: 'x.....x.....', sd: '...x.....x..' }, sub: 3, compasTxt: '12/8', bpm: 75, estilo: 'medio' },
+    clase: { titulo: 'La trastienda de Fermín',
+      explica: [
+        A('El shuffle no parte el pulso en dos iguales: lo parte en tres, y toca el primero y el tercero. «Taaa-ta, taaa-ta». Como un caballo cansado.'),
+        A('Eso es el tresillo: tres notas en un pulso. Se cuenta «uno-tri-pli» y se escribe con un 3 encima.', 'senala', { pizarra: { patron: { sd: 'xxxxxxxxxxxx' }, sub: 3 } }),
+        A('El shuffle toca el «uno» y el «pli»: se salta el del medio.', 'senala', { pizarra: { patron: { hh: 'x.xx.xx.xx.x', bd: 'x.....x.....', sd: '...x.....x..' }, sub: 3, compasTxt: '12/8' } }),
+        A('Y si lo escribes en corcheas normales pero pones «Swing» encima, significa lo mismo: tócalas desiguales. El blues lento se escribe en 12/8: cuatro grupos de tres.', 'explica'),
+      ],
+      pasos: [
+        { nombre: 'Tresillos en la caja: uno-tri-pli', patron: { sd: 'xxxxxxxxxxxx' }, sub: 3, bpm: 60 },
+        { nombre: 'El shuffle en el charles', patron: { hh: 'x.xx.xx.xx.x' }, sub: 3, bpm: 70 },
+        { nombre: 'Shuffle entero', patron: { hh: 'x.xx.xx.xx.x', bd: 'x.....x.....', sd: '...x.....x..' }, sub: 3, compasTxt: '12/8', bpm: 70, otraVez: 'Casi. Taaa-ta, taaa-ta. Sáltate el del medio.' },
+      ],
+      pregunta: ['En un shuffle, ¿qué notas del tresillo se tocan?', [['La primera y la tercera.', 'Eso: «uno» y «pli».'], ['Las tres.', 'Las tres sería el tresillo entero. El shuffle se salta la del medio.'], ['Solo la del medio.', 'Al revés: la primera y la tercera.']], 0],
+    },
+    manos: { nombre: 'Tresillos con acento en el uno', patron: { sd: 'xggxggxggxgg' }, sub: 3, bpm: 65 },
+    solo: { hilo: [N('Fermín pasa con una caja de discos viejos y te deja uno encima del pad. En la portada, un batería negro, sudando, con los ojos cerrados. «Para que aprendas de dónde viene esto.»')] },
+    banda: { titulo: 'la noche de blues',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Fermín se sube con vosotros. Armónica en mano. El bar entero se calla.'),
+        N('FERMÍN: «Un blues en Mi. Shuffle. Y no corras, chaval. El blues nunca tiene prisa.»'),
+        toma({ nombre: 'Blues con Fermín', patron: { hh: 'x.xx.xx.xx.x', bd: 'x.....x.....', sd: '...x.....x..' }, sub: 3, compasTxt: '12/8', bpm: 75, estilo: 'medio' }, {
+          jam: { sucesos: [{ compas: 3, sello: '¡NO CORRAS!', color: '#fb923c' }, { compas: 6, dice: { p: 'iker', t: '¡Fermín, otra!' }, poses: { iker: 'rie' } }] },
+          pista: 'Shuffle: taaa-ta, taaa-ta', reac: { iker: 'rie', leire: 'animo', ane: 'rie' }, ok: N('FERMÍN: «Ahora sí. El pie también.»'), otraVez: 'Otra vez. El blues nunca tiene prisa.' }),
+      ],
+      preguntas: [['¿Qué significa «Swing» escrito encima de unas corcheas?', [['Que se tocan desiguales, como un shuffle.', 'Eso.'], ['Que se tocan más rápido.', 'No: más desiguales, no más rápido.'], ['Que se tocan con escobillas.', 'Las escobillas son otra cosa. Swing: corcheas desiguales.']], 0]],
+      gancho: [
+        N('Fermín os paga en bocadillos y en una frase: «Tenéis algo. No sé qué es. Cuidadlo.»'),
+        L('Siguiente: Santander. Doce entradas vendidas. DOCE.', 'base', { cam: 'leire' }),
+      ] } },
+
+  // ================= 16 · FLAM · Santander bajo la lluvia =================
+  { n: 16, t: 'Flam', frioTitulo: 'la lluvia',
+    frio: 'Primera estrofa. Leire abre la boca para cantar. No sale nada.',
+    repaso: ['Repaso: ¿cómo se cuenta un tresillo?', [['Uno-tri-pli.', 'Eso.'], ['Ta-ka-di-mi.', 'Eso son semicorcheas. Tresillo: uno-tri-pli.'], ['Un-y.', 'Eso son corcheas. Tresillo: uno-tri-pli.']], 0],
+    frioGuion: [
+      N('Santander. Lluvia de lado. Una sala pequeña con goteras. Doce personas con el abrigo puesto.'),
+      I('Doce personas. Una por cada gotera.', 'mesa', { cam: 'iker' }),
+      L('Me da igual que sean doce. Hoy me tiemblan las piernas y no sé por qué.', 'mesa', { cam: 'leire' }),
+      A('Porque doce personas te miran a la cara. Seiscientas no. Es normal.', 'mesa', { cam: 'ane' }),
+      A('Si te pasa algo, nosotros te esperamos. Y la batería te avisa. Hoy te enseño un golpe gordo para avisar: el flam.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'Balada con flams para avisar el estribillo', patron: ROCK, ultimo: { bd: 'x.......', sd: 'x.x.x.x.' }, sub: 2, bpm: 75, estilo: 'balada' },
+    clase: { titulo: 'El camerino con goteras',
+      explica: [
+        A('Un flam son dos golpes casi a la vez: uno pequeñito, el de adorno, muy bajito y una pizca antes, y el principal, grande. Suena gordo: «flam».'),
+        A('La mano del adorno empieza baja, a dos dedos. La principal, alta. Bajan juntas, y llega antes la que está más cerca. No hay que pensar en dos golpes: la altura lo hace.', 'senala'),
+        A('Se escribe con una notita pequeña tachada delante de la nota grande. La nota de adorno.', 'explica', { pizarra: { patron: { sd: 'x.x.x.x.' }, sub: 2 } }),
+        A('En la app cuenta como un solo golpe. Tú hazlo con las dos manos: que suene gordo.', 'explica'),
+        A('Y una cosa más: con nervios, menos es más. Si Leire se queda en blanco, no rellenes: aguanta el ritmo y espera.', 'base'),
+      ],
+      pasos: [
+        { nombre: 'Flams en negras', patron: { sd: 'x.x.x.x.' }, sub: 2, bpm: 65 },
+        { nombre: 'Balada con fill de flams', patron: ROCK, ultimo: { bd: 'x.......', sd: 'x.x.x.x.' }, sub: 2, bpm: 70 },
+      ],
+      pregunta: ['¿Qué mano llega antes en un flam?', [['La que empieza más baja.', 'Eso: está más cerca, llega antes. La altura lo hace por ti.'], ['La derecha siempre.', 'Puede ser cualquiera: llega antes la que está más baja.'], ['Las dos a la vez.', 'Casi a la vez, pero no del todo: la baja llega una pizca antes.']], 0],
+    },
+    manos: { nombre: 'Flam alterno', patron: { sd: 'x.x.x.x.' }, sub: 2, bpm: 60, otraVez: 'Otra vez. Una mano baja, otra alta, y cambian.' },
+    solo: { hilo: [N('Leire está en el pasillo, respirando con los ojos cerrados. Cuenta en voz baja: «Un, dos, tres, cua.» Lo que le enseñaste con las pajitas.')] },
+    banda: { titulo: 'las doce personas',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'base' } },
+        N('Primera canción. Leire abre la boca. No sale nada. Un segundo. Dos. Las doce personas la miran.'),
+        A('Seguimos. Le esperamos. Aguanta el ritmo.', 'senala', { cam: 'ane' }),
+        toma({ nombre: 'Esperar a Leire y avisar el estribillo', patron: ROCK, ultimo: { bd: 'x.......', sd: 'x.x.x.x.' }, sub: 2, bpm: 75, estilo: 'balada' }, {
+          jam: { sucesos: [{ compas: 2, sello: 'LEIRE, EN BLANCO', color: '#fb923c' }, { compas: 5, dice: { p: 'iker', t: 'Tranqui. Estamos aquí.' } }, { compas: 8, sello: '¡FLAM! ¡ESTRIBILLO!', color: '#fde047' }] },
+          pista: 'Aguanta el ritmo; fill de flams al final', reac: { leire: 'animo', ane: 'rie', iker: 'rie' },
+          ok: N('Y en el estribillo, las doce personas lo cantan. Se lo saben. Lo han escuchado en el móvil. Leire entra en la segunda frase, llorando y riéndose a la vez.'),
+          otraVez: 'Otra vez. Aguanta el ritmo: le estás esperando.' }),
+        L('Me lo habéis cantado. Me lo han cantado A MÍ.', 'animo', { cam: 'leire' }),
+      ],
+      preguntas: [['Si alguien de la banda se pierde, ¿qué hace la batería?', [['Aguantar el ritmo y esperar.', 'Eso: menos es más.'], ['Rellenar con fills.', 'Rellenar lo lía más. Aguanta y espera.'], ['Parar.', 'Nunca: aguanta el ritmo para que pueda volver.']], 0]],
+      gancho: [
+        N('La mejor noche de la gira. Y nadie la ha grabado. Ni un móvil. Ni Txomin, que está en Galdakao.'),
+        I('Mejor. Así es nuestra.', 'base', { cam: 'iker' }),
+        A('Mañana paramos en casa de mi abuela. Está de camino.', 'base', { cam: 'ane' }),
+      ] } },
+
+  // ================= 17 · ESCOBILLAS · casa de la abuela de Ane =================
+  { n: 17, t: 'Escobillas', frioTitulo: 'el cajón',
+    frio: 'En el fondo de un cajón, entre manteles, dos escobillas de metal envueltas en un pañuelo.',
+    repaso: ['Repaso: ¿cómo suena un flam?', [['Gordo: dos golpes casi a la vez.', 'Eso.'], ['Como dos golpes separados.', 'Casi a la vez: suena como uno gordo.'], ['Muy bajito.', 'Al revés: suena gordo.']], 0],
+    fondos: { frio: BAR3, clase: CON_ANE(GARAJE), banda: LOCAL },
+    frioGuion: [
+      N('Un pueblo de Cantabria. La casa de la abuela de Ane: cocina de leña, un perro viejo y fotos en todas las paredes.'),
+      N('LA ABUELA: «Así que tú eres el de las baquetas. Ven, que te enseño una cosa.»'),
+      N('Abre un cajón. Dentro, unas escobillas, y una foto: un hombre joven detrás de una batería pequeñita, en un salón de baile.'),
+      A('Es… es el abuelo. No sabía que tocaba.', 'mesa', { cam: 'ane' }),
+      N('LA ABUELA: «Jazz, en un hotel de Santander. Con estas. Cuando él tocaba, nadie se sentaba. ¿Me tocáis la que tocaba él?»'),
+    ],
+    ritmo: { nombre: 'Swing con el ride (ting, ti-ting)', patron: { rd: 'x.xxx.xx', hh: '..x...x.' }, sub: 2, swing: true, bpm: 100, estilo: 'balada' },
+    clase: { titulo: 'El salón de la abuela',
+      explica: [
+        A('Esto es swing. El ride hace «ting, ti-ting, ting, ti-ting». Las corcheas, desiguales, como en el shuffle.', 'explica', { pizarra: { patron: { rd: 'x.xxx.xx', hh: '..x...x.' }, sub: 2, swing: true } }),
+        A('El charles, con el pie, cerrando en el dos y el cuatro: «chic». Es el reloj del jazz.', 'senala'),
+        A('Y las escobillas: no golpean, barren. Con la izquierda dibujas círculos en la caja, «shhh»; con la derecha marcas el pulso. También hay mazas, para redobles en los platos, y rods, varillas, para tocar bajito.', 'explica'),
+        A('El jazz nació en Nueva Orleans, hace cien años. Ahí la batería se llamaba «trap set», de «contraption»: un cacharro. Luego Gene Krupa la puso en primera fila.', 'explica'),
+      ],
+      pasos: [
+        { nombre: 'Ride de swing', patron: { rd: 'x.xxx.xx' }, sub: 2, swing: true, bpm: 90 },
+        { nombre: 'Ride y charles con el pie en 2 y 4', patron: { rd: 'x.xxx.xx', hh: '..x...x.' }, sub: 2, swing: true, bpm: 95, otraVez: 'Casi. Ting, ti-ting; y el pie, chic, en el dos y el cuatro.' },
+      ],
+      pregunta: ['En el swing, ¿cuándo cierra el charles el pie?', [['En el dos y el cuatro.', 'Eso: el reloj del jazz.'], ['En todas las corcheas.', 'No: solo en el dos y el cuatro.'], ['En el uno.', 'En el uno no: en el dos y el cuatro.']], 0],
+    },
+    manos: { nombre: 'Barrido y golpe (escobillas)', patron: { sd: 'x.x.x.x.' }, sub: 2, swing: true, bpm: 90 },
+    solo: { hilo: [N('La abuela te mira desde la puerta. «Él también contaba con la boca. Un, dos, tres… y nunca decía el cuatro. Decía otra cosa.» No dice qué.')] },
+    banda: { titulo: 'el baile del salón',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'animo' } },
+        N('Apartáis la mesa del salón. La abuela se sienta en su butaca. Ane coge el bajo con cuidado, como si pesara más que nunca.'),
+        toma({ nombre: 'La canción del abuelo', patron: { rd: 'x.xxx.xx', hh: '..x...x.' }, sub: 2, swing: true, bpm: 100, estilo: 'balada' }, {
+          jam: { sucesos: [{ compas: 3, sello: 'TING, TI-TING', color: '#fde047' }, { compas: 6, dice: { p: 'leire', t: '¡La abuela está bailando!' } }] },
+          pista: 'Swing: ride y charles en 2 y 4', reac: { ane: 'rie', leire: 'animo' }, ok: N('La abuela se levanta y baila sola, con los ojos cerrados. Ane no puede mirarla.'), otraVez: 'Otra vez. Ting, ti-ting. Despacio.' }),
+      ],
+      preguntas: [['¿Qué hacen las escobillas en la caja?', [['Barrer en círculos.', 'Eso: shhh.'], ['Golpear fuerte.', 'No: barren.'], ['Tocar los platos.', 'También pueden, pero lo típico es barrer la caja.']], 0]],
+      gancho: [
+        N('La abuela le da las escobillas a Ane. Ane te las da a ti. «Yo no las voy a usar.» Lo dice muy rápido.'),
+        L('Mañana, la maqueta. Al estudio. Con click en los cascos.', 'base', { cam: 'leire' }),
+      ] } },
+
+  // ================= 18 · PARTES · la maqueta (examen del nivel 2) =================
+  { n: 18, t: 'Partes', frioTitulo: 'la luz roja',
+    frio: 'Se enciende la luz roja. En los cascos, un click. Todo lo que toques a partir de ahora se queda para siempre.',
+    repaso: ['Repaso: ¿qué hace el ride en el swing?', [['Ting, ti-ting.', 'Eso.'], ['Un golpe en cada pulso.', 'En el swing hace ting, ti-ting.'], ['Nada, se toca el charles.', 'El ride lleva el swing: ting, ti-ting.']], 0],
+    frioGuion: [
+      N('Bilbao. Un estudio de grabación en un sótano. Cables, alfombras y una máquina de café mejor que la de la gasolinera.'),
+      N('LA TÉCNICA DEL ESTUDIO, Itziar: «Una toma. Toda la canción: intro, estrofa, estribillo, puente y final. Con click en los cascos. Si sale, sale.»'),
+      I('¿Una toma? ¿Entera? ¿Sin repetir?', 'mesa', { cam: 'iker' }),
+      N('ITZIAR: «Podéis repetir. Pero la buena suele ser la primera. Cuando aún no tenéis miedo.»'),
+      A('Es el examen. El de verdad. Todo lo de la furgo, en una canción.', 'mesa', { cam: 'ane' }),
+    ],
+    ritmo: { nombre: 'La canción de la maqueta', patron: { hh: 'xxxxxxxo', bd: 'x..x..x.', sd: '..x...x.' }, sub: 2, bpm: 100 },
+    clase: { titulo: 'La sala del estudio',
+      explica: [
+        A('Una canción tiene partes: intro, estrofa, estribillo, puente y final. Cada parte pide un sonido: estrofa con charles, estribillo con ride, puente distinto, final con crash.'),
+        A('Y el volumen también cuenta una historia. La estrofa, suave. El estribillo, fuerte. El puente, casi nada. Luego, a tope.', 'senala'),
+        A('Hoy te vas a oír grabado. Y te va a dar vergüenza. A todos nos da. Escúchate igual: es la mejor clase que existe.', 'base'),
+      ],
+      pasos: [
+        { nombre: 'Estrofa: charles que respira y bombo con puntillo', patron: { hh: 'xxxxxxxo', bd: 'x..x..x.', sd: '..x...x.' }, sub: 2, bpm: 95 },
+        { nombre: 'Estribillo: ride', patron: { rd: 'xxxxxxxx', bd: 'x..x..x.', sd: '..x...x.' }, sub: 2, bpm: 95 },
+      ],
+      pregunta: ['¿En qué parte de la canción suele ir más bajo el volumen?', [['En el puente o la estrofa.', 'Eso: para que el estribillo explote.'], ['En el estribillo.', 'Al revés: el estribillo es lo que explota.'], ['En el final.', 'El final suele ir a tope.']], 0],
+    },
+    manos: { nombre: 'Examen de manos: dobles y paradiddle', patron: { sd: 'xxxxxxxx' }, sub: 2, bpm: 90 },
+    solo: { intro: 'La cabina de batería del estudio. Antes de la toma, el examen técnico del nivel 2: las manos, el charles y los fantasmas.',
+      hilo: [N('ITZIAR, por los cascos: «Cuando quieras. Y respira. Nadie se ha muerto nunca en una cabina.»')] },
+    banda: { titulo: 'la maqueta',
+      guion: [
+        { musica: 'jam', cam: 'todos', poses: { ane: 'toca', iker: 'toca', leire: 'base' } },
+        tirada({ nombre: 'Examen: fantasmas a 90', patron: { hh: 'xxxxxxxx', bd: 'x...x...', sd: '.gx..gx.' }, sub: 2, bpm: 90 }, { jam: { click: true, banda: false, examen: true } }),
+        tirada({ nombre: 'Examen: shuffle a 85', patron: { hh: 'x.xx.xx.xx.x', bd: 'x.....x.....', sd: '...x.....x..' }, sub: 3, compasTxt: '12/8', bpm: 85 }, { jam: { click: true, banda: false, examen: true } }),
+        N('Luz roja. Click en los cascos. Ane cuenta. La canción entera.'),
+        toma({ nombre: 'La maqueta, en una toma', patron: { hh: 'xxxxxxxo', bd: 'x..x..x.', sd: '..x...x.' }, sub: 2, bpm: 100 }, {
+          jam: { compases: 16, click: true, examen: true, sucesos: [{ compas: 1, sello: 'INTRO' }, { compas: 3, sello: 'ESTROFA' }, { compas: 7, sello: 'ESTRIBILLO', color: '#fde047' }, { compas: 11, sello: 'PUENTE' }, { compas: 13, sello: '¡A TOPE!', color: '#fde047' }, { compas: 16, sello: 'FINAL' }] },
+          pista: 'La canción entera: intro, estrofa, estribillo, puente y final', reac: { leire: 'animo', iker: 'rie', ane: 'rie' },
+          ok: N('Itziar se quita los cascos. Silencio. «Esta es la buena.»'), otraVez: 'Otra toma. La buena suele ser la siguiente.' }),
+        N('Escucháis la grabación los cuatro en el sofá del estudio. Tú te oyes correr en el estribillo. Un poco. Nadie más lo nota. Tú sí. Y eso, dice Ane, es lo importante.'),
+      ],
+      preguntas: [['¿Por qué conviene grabarse y escucharse?', [['Porque te oyes como te oyen los demás.', 'Eso: la mejor clase que existe.'], ['Para subirlo a redes.', 'Eso después. Primero, para oírte como te oyen.'], ['No conviene: da vergüenza.', 'Da vergüenza y conviene igual.']], 0]],
+      gancho: [
+        N('Dos semanas después, un correo: vuestra maqueta ha entrado en el Festival del Norte. Cuarenta bandas. Un escenario pequeño. Uno grande.'),
+        I('¿Y en el grande quién toca?', 'base', { cam: 'iker' }),
+        N('Itziar, que os reenvía el cartel: «Mirad la tercera línea.» MODO AVIÓN.'),
+      ] },
+    sigue: '/cine/marco-3' },
+];
+
+export const { escenas: T2, secuencia: T2_SECUENCIA, titulos: T2_TITULOS, memorias: T2_MEMORIAS, ritmos: T2_RITMOS } = temporada({ num: 2, nombre: 'La furgoneta', eps: EPS, anteriores: DE_T1, portada: IMG('local') });
